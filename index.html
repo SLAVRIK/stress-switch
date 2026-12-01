@@ -1,0 +1,2920 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Стресс-переключатель — как с вами работать, когда сроки горят</title>
+  <meta name="description" content="12 рабочих дилемм и 6 реальных ситуаций с развитием давления. Покажет, как меняется ваше поведение в аврале и как договориться с коллегой." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114784633', 'ym');
+
+    ym(114784633, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <style>
+    :root {
+      --bg-top: #EDF3FA;
+      --bg-bottom: #F8FAFC;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #DBEAFE;
+      --amber: #C26D1F;
+      --amber-soft: #FEF3C7;
+      --amber-line: rgba(194, 109, 31, 0.34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    p { margin: 0 0 0.85em; }
+    p:last-child { margin-bottom: 0; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    [hidden] { display: none !important; }
+
+    /* Живой световой фон */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb-1, .ambient-orb-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      transition: background 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ambient-orb-1 {
+      width: 580px;
+      height: 580px;
+      top: -170px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+    .ambient-orb-2 {
+      width: 540px;
+      height: 540px;
+      top: 16%;
+      right: -130px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+    body.is-pressure .ambient-orb-1 {
+      background: radial-gradient(circle, rgba(194, 109, 31, 0.16) 0%, rgba(194, 109, 31, 0) 70%);
+      transform: translate(32px, 22px) scale(1.06);
+    }
+    body.is-pressure .ambient-orb-2 {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0) 70%);
+      transform: translate(-24px, -16px) scale(1.05);
+    }
+
+    /* Стеклянные поверхности */
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.08), inset 0 1px 0 #FFFFFF, 0 14px 36px rgba(30, 58, 138, 0.06);
+      border-radius: 22px;
+    }
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.89);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.09), inset 0 1px 0 #FFFFFF, 0 20px 46px rgba(30, 58, 138, 0.08);
+      border-radius: 24px;
+    }
+    .glass-strike {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.62) 0%, rgba(255, 255, 255, 0.92) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--amber-line);
+      border-left: 4px solid var(--amber);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 16px 38px rgba(194, 109, 31, 0.11);
+      border-radius: 18px;
+    }
+
+    /* Верхняя шапка */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(237, 243, 250, 0.80);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 0 rgba(30, 58, 138, 0.06);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+    .chapters-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px;
+    }
+    .chap-item { color: var(--ink-3); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .chap-item.is-done { color: var(--ink); }
+    .chap-item.is-active { color: var(--cobalt-dark); font-weight: 800; }
+    .chap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); }
+    .step-badge {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(30, 58, 138, 0.10);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.5vw, 38px) 20px 68px;
+    }
+    .narrow { max-width: 710px; margin: 0 auto; }
+
+    /* Типографика и бейджи */
+    .eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cobalt-dark);
+      margin-bottom: 8px;
+    }
+    .eyebrow.is-amber { color: var(--amber); }
+
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.14; margin: 0 0 12px; color: var(--ink); }
+    h2 { font-size: clamp(19px, 2.5vw, 24px); line-height: 1.25; margin: 0 0 10px; color: var(--ink); }
+    h3 { font-size: 16px; line-height: 1.35; margin: 0 0 6px; color: var(--ink); }
+    .lead { font-size: 15.5px; line-height: 1.58; color: var(--ink-2); }
+    .fine { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+    /* Кнопки */
+    .btn-primary {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      border: 1px solid #1D4ED8;
+      border-radius: 14px;
+      padding: 11px 20px;
+      min-height: 46px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(37, 99, 235, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 26px rgba(37, 99, 235, 0.30);
+    }
+    .btn-primary:disabled { opacity: 0.42; box-shadow: none; }
+
+    .btn-secondary {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(30, 58, 138, 0.13);
+      border-radius: 14px;
+      padding: 10px 18px;
+      min-height: 44px;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(30, 58, 138, 0.04);
+      transition: all 0.16s ease;
+    }
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: rgba(37, 99, 235, 0.38);
+      transform: translateY(-1px);
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--cobalt-dark);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Сетки */
+    .grid-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-report { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 780px) {
+      .grid-hero, .grid-2, .grid-report { grid-template-columns: 1fr; }
+      .chapters-inline { display: none; }
+    }
+
+    /* Главный экран */
+    .hero-card { padding: clamp(24px, 4vw, 40px); }
+    .sample-box {
+      background: linear-gradient(180deg, rgba(235, 243, 255, 0.92) 0%, rgba(248, 250, 252, 0.92) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .bubble {
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 10px 14px;
+      border: 1px solid rgba(30, 58, 138, 0.12);
+      border-radius: 16px 16px 16px 4px;
+      display: inline-block;
+      max-width: 90%;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.04);
+    }
+    .bubble.reply {
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      border-radius: 16px 16px 4px 16px;
+      align-self: flex-end;
+    }
+    .feature-mini {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(30, 58, 138, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    /* Поля ввода */
+    .field-label { display: block; font-size: 13.5px; font-weight: 700; margin: 16px 0 6px; color: var(--ink); }
+    .field-label span { font-weight: 400; color: var(--ink-3); }
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid rgba(30, 58, 138, 0.18);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 15px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+
+    /* Варианты выбора */
+    .choice-option {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.09), inset 0 1px 0 #FFFFFF, 0 4px 14px rgba(30, 58, 138, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .choice-option:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.42), 0 10px 24px rgba(37, 99, 235, 0.09);
+    }
+    .choice-option.is-selected {
+      background: rgba(239, 246, 255, 0.98);
+      box-shadow: 0 0 0 2px var(--cobalt), 0 12px 26px rgba(37, 99, 235, 0.14);
+    }
+    .radio-ring {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      margin-top: 2px;
+      border: 2px solid rgba(30, 58, 138, 0.28);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .choice-option.is-selected .radio-ring {
+      border-color: var(--cobalt);
+      background: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+    .radio-ring::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+    .choice-option.is-selected .radio-ring::after { transform: scale(1); }
+
+    /* Карточки пар А / Б и световая шкала */
+    .pair-card {
+      text-align: left;
+      padding: 22px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.28s ease;
+    }
+    .pair-card:hover { background: rgba(255, 255, 255, 0.96); transform: translateY(-2px); }
+    .pair-card.is-strong {
+      background: #FFFFFF;
+      transform: translateY(-4px) scale(1.012);
+      box-shadow: 0 0 0 2px var(--cobalt), 0 18px 36px rgba(37, 99, 235, 0.14);
+      opacity: 1;
+    }
+    .pair-card.is-lean {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.55), 0 12px 26px rgba(37, 99, 235, 0.09);
+      opacity: 1;
+    }
+    .pair-card.is-dim { opacity: 0.54; transform: scale(0.986); }
+
+    .pair-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFF6FF;
+      color: var(--cobalt-dark);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+    .pair-card.is-strong .pair-badge, .pair-card.is-lean .pair-badge {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .balance-meter { position: relative; width: 100%; height: 16px; margin: 0 0 12px; }
+    .balance-meter::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 50%;
+      height: 6px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(30, 58, 138, 0.10);
+    }
+    .balance-beam {
+      position: absolute;
+      top: 50%;
+      height: 6px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
+      transition: left 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.2s ease;
+      opacity: 0;
+    }
+    .balance-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #FFFFFF;
+      border: 2px dashed rgba(71, 85, 105, 0.45);
+      transition: left 0.32s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .balance-dot.is-active {
+      background: var(--cobalt);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+    .balance-dot.is-mid {
+      background: #334155;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.35);
+    }
+
+    .pair-pills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .pair-pill-btn {
+      min-height: 46px;
+      padding: 8px 4px;
+      border-radius: 13px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(30, 58, 138, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .pair-pill-btn:hover { background: #FFFFFF; color: var(--cobalt-dark); transform: translateY(-1px); }
+    .pair-pill-btn.is-active {
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 0 0 2px var(--cobalt-soft), 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+    .pair-pill-btn.is-active-mid { background: #1E293B; color: #FFFFFF; border-color: transparent; }
+
+    /* Переключатели и вкладки отчёта */
+    .state-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(237, 243, 250, 0.9);
+      border: 1px solid rgba(30, 58, 138, 0.09);
+    }
+    .state-toggle-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      transition: all 0.2s ease;
+    }
+    .state-toggle-btn.is-cobalt {
+      background: #FFFFFF;
+      color: var(--cobalt-dark);
+      border-color: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .state-toggle-btn.is-amber {
+      background: #FFFFFF;
+      color: #9A4D12;
+      border-color: rgba(194, 109, 31, 0.28);
+      box-shadow: 0 4px 12px rgba(194, 109, 31, 0.14);
+    }
+
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .tab-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(30, 58, 138, 0.12);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-2);
+      transition: all 0.18s ease;
+    }
+    .tab-btn[aria-pressed="true"] {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    }
+
+    .scale-tile {
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .scale-tile:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.92); }
+
+    .blockquote-soft {
+      border-left: 3px solid var(--cobalt);
+      padding: 6px 0 6px 14px;
+      margin: 12px 0;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .blockquote-amber {
+      border-left: 3px solid var(--amber);
+      padding: 8px 14px;
+      margin: 12px 0;
+      background: rgba(254, 243, 199, 0.42);
+      border-radius: 0 12px 12px 0;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .inset-block { padding-top: 14px; margin-top: 14px; border-top: 1px solid rgba(30, 58, 138, 0.09); }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+    .actions-row.is-apart { justify-content: space-between; }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      color: #F8FAFC;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.26);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast-pill.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #print-report { display: none; }
+    @media print {
+      .no-print, .top-nav, .ambient-bg, main { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #print-report { display: block; color: #111; font: 10.5pt/1.45 Arial, sans-serif; }
+      #print-report h1 { font-size: 19pt; margin: 0 0 8pt; }
+      #print-report h2 { font-size: 13.5pt; margin: 14pt 0 6pt; }
+      #print-report h3 { font-size: 11pt; margin: 10pt 0 3pt; }
+      @page { size: A4; margin: 16mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
+  </div>
+
+  <header id="top-nav" class="top-nav no-print"></header>
+  <main id="app"></main>
+  <section id="print-report"></section>
+  <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function trackGoal(goalName, params) {
+      try {
+        if (typeof window.ym === 'function') {
+          window.ym(114784633, 'reachGoal', goalName, params || {});
+        }
+      } catch (_) {}
+    }
+
+    const ROLES = [
+      {
+        id: 'R1',
+        title: 'Отвечаю за бизнес, продукт или направление целиком',
+        desc: 'Договариваюсь с заказчиками, партнёрами или руководством и решаю, какие обязательства мы на себя берём.'
+      },
+      {
+        id: 'R2',
+        title: 'Отвечаю за результат на стыке разных команд',
+        desc: 'Работаю без прямого подчинения (архитектор, продакт, аналитик, руководитель проекта, лид направления).'
+      },
+      {
+        id: 'R3',
+        title: 'Управляю своей командой напрямую',
+        desc: 'Распределяю задачи, защищаю команду от перегруза и договариваюсь со смежными отделами о сроках.'
+      }
+    ];
+
+    const ANCHORS = [
+      {
+        id: 'A_DIR',
+        short: 'Прямая критика плана на общей встрече',
+        prompt: 'На общей встрече коллега говорит автору плана: «Эти цифры не сходятся, в таком виде я бы не запускал». У вас так говорят при всех?',
+        choices: [
+          'Почти никогда — у нас принято сглаживать углы',
+          'Редко и с осторожными оговорками',
+          'Зависит от конкретных участников',
+          'Часто, это нормальная рабочая дискуссия',
+          'Обычно так и говорим — у нас ценят прямоту'
+        ]
+      },
+      {
+        id: 'A_PWR',
+        short: 'Возражение руководителю в общем чате',
+        prompt: 'Специалист не согласен с решением руководителя и пишет об этом в общий рабочий чат. Как у вас обычно отреагируют?',
+        choices: [
+          'Попросят решать такие вопросы только через своего лида',
+          'Скорее попросят написать в личку, а не при всех',
+          'Зависит от того, кому именно возражают',
+          'Скорее спокойно обсудят прямо в чате',
+          'Обсудят там же — у нас открытая горизонтальная среда'
+        ]
+      },
+      {
+        id: 'A_ERR',
+        short: 'Разбор причин срыва срока',
+        prompt: 'Из-за просчёта перенесли срок. Как часто на разборе у вас называют конкретного человека и шаг, на котором случилась ошибка?',
+        choices: [
+          'Почти никогда — стараются не переходить на имена',
+          'Редко, обычно говорят общими фразами',
+          'Примерно в половине случаев',
+          'Часто называют конкретную зону ошибки',
+          'Почти всегда разбирают точно до шага и ответственного'
+        ]
+      }
+    ];
+
+    const PAIRS = [
+      {
+        id: 'B01',
+        prompt: 'План под угрозой. С чего вы обычно начинаете?',
+        a: 'Предлагаю свой порядок действий — так можно сразу начать работу и не терять темп.',
+        b: 'Спрашиваю коллег, что каждый успеет взять, и уже из этого собираем общий план.'
+      },
+      {
+        id: 'B02',
+        prompt: 'На совещании спорят всё громче. Что вы скорее сделаете?',
+        a: 'Остановлю спор и напомню, какое решение нам нужно принять прямо сегодня.',
+        b: 'Дам людям высказаться, даже если на финальное решение останется меньше времени.'
+      },
+      {
+        id: 'B03',
+        prompt: 'Вашу идею резко критикуют при коллегах. Какая мысль приходит первой?',
+        a: '«Где именно в моих расчётах или логике есть слабое место?»',
+        b: '«Как это сейчас выглядит в глазах остальных участников встречи?»'
+      },
+      {
+        id: 'B04',
+        prompt: 'Вы с коллегой не согласны. На что обычно уходит начало разговора?',
+        a: 'Сначала объясняю, почему моё решение критично для результата.',
+        b: 'Сначала спрашиваю, какие ограничения или риски видит коллега.'
+      },
+      {
+        id: 'B05',
+        prompt: 'Данных пока не хватает, а пора начинать. Как вы поступите?',
+        a: 'Зафиксирую рабочие допущения и предложу стартовать — поправим по ходу, если что.',
+        b: 'Сначала разберу с коллегами, где мы расходимся, чтобы не переделывать через неделю.'
+      },
+      {
+        id: 'B06',
+        prompt: 'Вам поставили срок, в который трудно уложиться. Что вы делаете в первую минуту?',
+        a: 'Сразу говорю, что дата нереальна — детали и объём обсудим чуть позже.',
+        b: 'Прикидываю, что можно успеть к этой дате, и начинаю разговор с урезания объёма.'
+      },
+      {
+        id: 'B07',
+        prompt: 'Коллега пропустил срок, о котором вы договорились. Что для вас сейчас важнее?',
+        a: 'Поговорить о том, почему так вышло — от этого зависит, как мы работаем дальше.',
+        b: 'Назначить ближайшую промежуточную точку проверки, чтобы раньше увидеть новый сдвиг.'
+      },
+      {
+        id: 'B08',
+        prompt: 'Коллега, который обычно вас поддерживает, вдруг выступает против. Как начнёте разговор?',
+        a: 'Предложу свою версию: «Тебя беспокоит, что основная нагрузка опять ляжет на вас?»',
+        b: 'Спрошу без догадок: «Что именно тебя смущает в этом варианте?»'
+      },
+      {
+        id: 'B09',
+        prompt: 'Соседняя команда возражает против вашего плана. Что вы проверите первым?',
+        a: 'Какой технический или рабочий риск они заметили в самом плане.',
+        b: 'Как изменится их нагрузка и приоритеты, если мы примем их вариант.'
+      },
+      {
+        id: 'B10',
+        prompt: 'Эксперт прислал расчёт, решение нужно сегодня. Что для вас весомее?',
+        a: 'В похожих задачах его оценка уже не раз подтверждалась на практике.',
+        b: 'Я сам вижу исходные данные и понимаю, от чего сильнее всего зависит вывод.'
+      },
+      {
+        id: 'B11',
+        prompt: 'До решения два часа. Коллега предлагает проверить цифры за вас. Как распорядитесь временем?',
+        a: 'Проверю лично — если наверху возникнут вопросы, смогу сразу ответить.',
+        b: 'Оставлю проверку коллеге, чтобы успеть закрыть остальные стыки.'
+      },
+      {
+        id: 'B12',
+        prompt: 'В ответ на важное предложение приходит одно слово: «Ок». Что скорее подумаете?',
+        a: 'Похоже, человеку что-то не понравилось или он соглашается без энтузиазма.',
+        b: 'Похоже, человек сейчас на бегу и просто подтвердил, что увидел сообщение.'
+      }
+    ];
+
+    const SCENES = [
+      {
+        id: 'C1',
+        title: 'До сдачи два дня',
+        pairIdx: 0,
+        intro: {
+          R1: 'В четверг у вас ключевой показ для заказчика. Партнёр пишет в чат: «Не успеваем. Со вчерашнего дня тушим срочный сбой у другого клиента. Давай перенесём показ? Завтра обсудим».',
+          R2: 'В четверг две команды должны сдать общий результат. Лид смежной команды пишет: «Не успеваем. Двоих людей утром сняли на срочный пожар. Давайте сдвинем сдачу? Завтра обсудим».',
+          R3: 'В четверг ваша команда сдаёт блок смежному отделу. Старший специалист пишет: «Не успеваю. Третий день подменяю заболевшего коллегу. Можно перенести на следующую неделю? Завтра обсудим».'
+        },
+        act2: [
+          {
+            mode: 'DC',
+            text: 'Составить новый поминутный план и сразу раздать, кто что закрывает до четверга.',
+            bridge: 'Коллега отвечает: «Две задачи из твоего списка нельзя делать параллельно — по срокам всё равно не сойдётся».'
+          },
+          {
+            mode: 'OK',
+            text: '«Что точно успеем к четвергу? Давай вместе выберем, что показать в первую очередь, а что отложить».',
+            bridge: '«Даже если убрать всё второстепенное, по одному важному куску у меня сейчас нет оценки».'
+          },
+          {
+            mode: 'DW',
+            text: '«Давай созвонимся прямо сейчас на 10 минут — хочу понять, что у вас там происходит».',
+            bridge: '«Сейчас говорить не могу, я на другом разборе. Освобожусь только после трёх».'
+          },
+          {
+            mode: 'SW',
+            text: 'Согласиться на перенос и самому пойти объясняться с теми, кто ждёт результат в четверг.',
+            bridge: 'В соседнем треде вам жёстко напоминают, что на четверг уже завязаны обязательства других команд.'
+          },
+          {
+            mode: 'SC',
+            text: 'Сухо ответить «Принято» и сначала молча самому проверить, сколько работы реально осталось.',
+            bridge: 'В трекере вы видите две критичные задачи без срока и без назначенного исполнителя.'
+          }
+        ],
+        strike: {
+          R1: 'Через час пишет заказчик: «Если в четверг ничего не увидим, к договору вернёмся только в следующем квартале». Партнёр молчит в чате уже сорок минут.',
+          R2: 'Через час в общий чат приходит директор: «Перенос закрыт. К утру скажите, что именно сдаём в четверг». Лид смежной команды молчит уже сорок минут.',
+          R3: 'Через час напоминает руководитель: «Из-за переноса встанут два отдела. К утру нужен рабочий план». Сотрудник молчит в чате уже сорок минут.'
+        },
+        act3: [
+          {
+            mode: 'DC',
+            text: 'Забрать самую рискованную часть себе и до утра руками собрать рабочий вариант к показу.'
+          },
+          {
+            mode: 'DW',
+            text: 'Набрать коллеге ещё раз — важно проговорить всё голосом, прежде чем давать любые обещания.'
+          },
+          {
+            mode: 'SC',
+            text: 'Самому перепроверить весь объём работ и ответить всем только тогда, когда будет свой точный расчёт.'
+          },
+          {
+            mode: 'OK',
+            text: 'Написать коротко: «Что успеешь проверить до трёх? Я пока уточню у заказчика минимальный объём на четверг».'
+          },
+          {
+            mode: 'SW',
+            text: 'Подтвердить наверх прежнюю дату, а со своей командой позже решить, какие задачи ради этого подвинуть.'
+          }
+        ]
+      },
+      {
+        id: 'C2',
+        title: 'Возражение при всех на защите',
+        pairIdx: 2,
+        intro: {
+          R1: 'Вы защищаете перед советом план, который вчера согласовали с руководителем направления. При всех он перебивает: «Мы так быстро не сделаем». В прошлом месяце его блок уже сорвал срок.',
+          R2: 'Вы представляете руководству общий план нескольких команд. Вчера сроки подтвердили все. Сегодня коллега говорит при всех: «Мы так быстро не сделаем». Его команда уже опоздала в прошлом месяце.',
+          R3: 'Вы защищаете план команды перед директором. Вчера всё проверили вместе. Сегодня опытный специалист говорит при всех: «Мы так быстро не сделаем». В прошлом месяце ему уже пришлось объяснять задержку.'
+        },
+        act2: [
+          {
+            mode: 'DC',
+            text: '«Вчера мы подтвердили эти даты. Я закончу презентацию, а потом вернёмся к деталям оценки».',
+            bridge: 'Коллега возражает: «Если сейчас назовём эту дату, все на неё и будут рассчитывать».'
+          },
+          {
+            mode: 'DW',
+            text: 'Попросить коллегу открыть расчёты на общий экран и прямо сейчас разобрать каждую цифру при всех.',
+            bridge: 'Коллега открывает таблицу; участники встречи спрашивают, сколько времени займёт эта проверка.'
+          },
+          {
+            mode: 'SC',
+            text: 'Ровно записать возражение в протокол и после встречи самому изучить расчёты без эмоций.',
+            bridge: 'Кто-то из участников уточняет, какую дату в итоге считать рабочей прямо сейчас.'
+          },
+          {
+            mode: 'SW',
+            text: 'Поддержать пересмотр плана и попросить время на подготовку нового графика с запасом.',
+            bridge: 'В зале спрашивают: «То есть сегодня мы вообще не можем утвердить даже общую цель?»'
+          },
+          {
+            mode: 'OK',
+            text: '«Что именно не успеваем? Назови один главный риск — решим, мешает ли он утвердить цель сегодня».',
+            bridge: '«Есть один стык, по которому мы ещё не получили подтверждение от смежного блока».'
+          }
+        ],
+        strike: {
+          R1: 'Председатель спрашивает: «Какую дату я могу назвать клиенту сегодня?» Все смотрят на вас.',
+          R2: 'Заказчик спрашивает: «Какую дату я могу зафиксировать сегодня?» До конца встречи пять минут.',
+          R3: 'Ваш руководитель уточняет: «Что я могу пообещать смежным отделам уже сегодня?» До конца встречи пять минут.'
+        },
+        act3: [
+          {
+            mode: 'DC',
+            text: '«Фиксируем прежнюю дату. За стыковку и исполнение плана отвечаю лично я».'
+          },
+          {
+            mode: 'DW',
+            text: 'Предложить остаться с коллегой и руководителем ещё на десять минут и проговорить сомнения втроём.'
+          },
+          {
+            mode: 'OK',
+            text: 'Утвердить сегодня цель и назначить на завтра конкретный час, когда вы с коллегой подтвердите дату.'
+          },
+          {
+            mode: 'SC',
+            text: 'Попросить время до вечера, лично перепроверить спорный узел и прислать ответ письменно.'
+          },
+          {
+            mode: 'SW',
+            text: 'Принять более позднюю дату, которую называет коллега — лучше сразу заложить безопасный буфер.'
+          }
+        ]
+      },
+      {
+        id: 'C3',
+        title: 'Наверх ушли две разные версии',
+        pairIdx: 6,
+        intro: {
+          R1: 'Вы с партнёром готовили одно предложение. Пока вы три часа были без связи, директор попросил у партнёра другой вариант — и тот отправил его без вас. Вы впервые видите письмо.',
+          R2: 'Вы с коллегой договорились показать заказчику общий план. Пока вы были на встрече, заказчик попросил альтернативу — коллега отправил её без вас в копии.',
+          R3: 'Вы согласовали с сотрудником план работ. Пока вы были заняты, ваш руководитель попросил вариант попроще — сотрудник отправил его напрямую. Вы узнали об этом из ответа руководителя.'
+        },
+        act2: [
+          {
+            mode: 'DW',
+            text: 'Сразу позвонить: «Хочу понять, почему ты отправил другой вариант без меня. Можем поговорить сейчас?»',
+            bridge: '«Меня попросили ответить срочно, пока ты был недоступен. Я не думал, что это уже финал».'
+          },
+          {
+            mode: 'DC',
+            text: 'Сразу отправить наверх свой исходный план с пояснением, почему он надёжнее.',
+            bridge: 'В ответ спрашивают, почему по одному вопросу приходят два разных предложения.'
+          },
+          {
+            mode: 'OK',
+            text: 'Предложить сравнить оба варианта до встречи: «Что именно изменилось в запросе сверху?»',
+            bridge: '«Попросили уложиться в меньший ресурс — я убрал один этап проверки».'
+          },
+          {
+            mode: 'SC',
+            text: 'Пока ничего не писать, а сперва самому сравнить цифры и риски в обоих вариантах.',
+            bridge: 'Вы видите, что новый вариант быстрее, но в нём вырезана важная страховка от сбоя.'
+          },
+          {
+            mode: 'SW',
+            text: 'Поддержать второй вариант — раз у коллеги был свежий запрос сверху, проще идти по его схеме.',
+            bridge: 'В ответ именно вам предлагают обеспечить выполнение этого урезанного плана.'
+          }
+        ],
+        strike: {
+          R1: 'Директор склоняется к более дешёвому варианту и просит к трём часам объяснить, стоит ли за что-то доплачивать.',
+          R2: 'Заказчик уже склоняется к упрощённому варианту — к трём часам ему нужен окончательный ответ.',
+          R3: 'Руководителю понравился вариант попроще — к трём часам нужно подтвердить, что команда берёт его в работу.'
+        },
+        act3: [
+          {
+            mode: 'OK',
+            text: 'Сверить с коллегой риски двух версий и к трём часам выйти с одним общим предложением.'
+          },
+          {
+            mode: 'DW',
+            text: 'Сначала поговорить один на один: важно договориться, как вы реагируете на срочные запросы сверху.'
+          },
+          {
+            mode: 'DC',
+            text: 'Выбрать вариант самому и попросить впредь не отправлять предложения наверх без вашего согласования.'
+          },
+          {
+            mode: 'SC',
+            text: 'Отдать коллеге защиту его версии, а свою оценку рисков прислать отдельным письмом.'
+          },
+          {
+            mode: 'SW',
+            text: 'Поддержать упрощённый вариант и взять на себя свою часть работы без лишних споров.'
+          }
+        ]
+      },
+      {
+        id: 'C4',
+        title: 'Решение приняли без вас',
+        pairIdx: 11,
+        intro: {
+          R1: 'Условия работы с крупным заказчиком изменили на встрече без вас и ещё двух руководителей. Организатор пишет: «Клиент дал пятнадцать минут на ответ, позвали тех, кто был рядом».',
+          R2: 'Решение касается работы сразу нескольких команд. Встречу собрали за пятнадцать минут, вас и ещё двух лидов не позвали. Организатор пишет: «Нужно было ответить сразу».',
+          R3: 'Соседнему отделу пообещали часть времени вашей команды. На встречу не позвали ни вас, ни ещё одного тимлида. Организатор пишет: «Нас попросили решить за пятнадцать минут».'
+        },
+        act2: [
+          {
+            mode: 'DW',
+            text: 'Набрать организатору — хочется сразу проговорить, почему вопрос решили в обход вас.',
+            bridge: '«Сейчас не могу говорить, я ещё на встрече с заказчиком».'
+          },
+          {
+            mode: 'DC',
+            text: 'Попросить заново согласовать решение: за свою зону ответственности вы отвечаете сами.',
+            bridge: '«Я уже подтвердил новые условия. Что именно у вас там ломается?»'
+          },
+          {
+            mode: 'SC',
+            text: 'Коротко ответить «Увидел» и сначала самостоятельно проверить, как решение меняет ваши задачи.',
+            bridge: 'В заметках встречи вы находите два скрытых обязательства, о которых вам не сказали.'
+          },
+          {
+            mode: 'OK',
+            text: '«Из-за этого у нас сдвигаются две задачи. Когда сегодня сможем на 10 минут их сверить?»',
+            bridge: '«Напиши коротко в чат, посмотрю, когда освобожусь».'
+          },
+          {
+            mode: 'SW',
+            text: 'Согласиться с решением и сказать команде, что придётся перестроить текущий план.',
+            bridge: 'Команда спрашивает, какую из прежних задач тогда можно снять.'
+          }
+        ],
+        strike: {
+          R1: 'В календаре появляется следующая встреча по этому заказчику — снова без вас. Три часа на ваше сообщение никто не отвечает.',
+          R2: 'Вы видите в календаре повторный созвон по вашей части работы — вас опять нет в списке. Три часа вам никто не отвечает.',
+          R3: 'Завтра будут распределять задачи вашей команды — в приглашении вас снова нет. Три часа вам никто не отвечает.'
+        },
+        act3: [
+          {
+            mode: 'DC',
+            text: 'Написать всем участникам, какие решения по своей зоне вы оставляете исключительно за собой.'
+          },
+          {
+            mode: 'DW',
+            text: 'Ещё раз предложить организатору созвониться вдвоём сегодня — важно понять, почему это повторяется.'
+          },
+          {
+            mode: 'SC',
+            text: 'Самому посчитать последствия нового плана и отправить сухим списком, не просясь на встречу.'
+          },
+          {
+            mode: 'SW',
+            text: 'Принять новый порядок и молча перестроить свою работу под решения участников встречи.'
+          },
+          {
+            mode: 'OK',
+            text: 'Написать коротко: «Добавь меня на 10 минут в начало — по двум стыкам нужно согласовать срок».'
+          }
+        ]
+      },
+      {
+        id: 'C5',
+        title: 'Три часа до решения и красивый отчёт',
+        pairIdx: 9,
+        intro: {
+          R1: 'Через три часа нужно подписать крупный контракт. Эксперт и автоматический ИИ-аудит дают зелёный свет. Но утром в исходной сводке вы заметили просадку, которой в отчёте нет. Эксперт отвечает за быстрый старт, а за результат через квартал — вы.',
+          R2: 'Через три часа старт крупного запуска. Эксперт по направлению и ИИ-сводка говорят: «Всё чисто, запускаем». Но утром в сырых данных вы заметили отклонение, которое не вошло в отчёт. Эксперту важна дата запуска, а за стабильность через квартал спросят с вас.',
+          R3: 'Через три часа команда переходит на новый процесс. Приглашённый специалист и ИИ-проверка подтверждают: «Можно начинать». Утром ваша команда заметила сбой в тестовом прогоне, которого нет в отчёте. Специалист отвечает за срок перехода, вы — за работу команды после него.'
+        },
+        act2: [
+          {
+            mode: 'OK',
+            text: 'Вместе с экспертом за полчаса проверить одно это отклонение и договориться, при каком пороге запускаемся.',
+            bridge: '«Данных мало, это похоже на шум, но можно быстро поднять первичный файл».'
+          },
+          {
+            mode: 'SW',
+            text: 'Положиться на рекомендацию — эксперт опытный, и ИИ-проверка уже подтвердила расчёт.',
+            bridge: 'Ваш специалист пишет: «Мы только что снова поймали это отклонение на свежем срезе».'
+          },
+          {
+            mode: 'DC',
+            text: 'Остановить подготовку к запуску и запустить собственную полную проверку.',
+            bridge: 'Эксперт спрашивает, какая именно проверка позволит вам дать ответ.'
+          },
+          {
+            mode: 'SC',
+            text: 'Взять полчаса тишины и лично посмотреть исходные данные до любого обсуждения.',
+            bridge: 'В исходном файле вы находите утреннее значение, но причина отклонения пока неясна.'
+          },
+          {
+            mode: 'DW',
+            text: 'Собрать эксперта и свою команду на общий разговор — хочется услышать обе версии в одной комнате.',
+            bridge: 'Один считает это случайностью, другой настаивает на повторном тесте.'
+          }
+        ],
+        strike: {
+          R1: 'До дедлайна 45 минут. Партнёр напоминает, что под старт уже зарезервированы люди и бюджет.',
+          R2: 'Остаётся 45 минут. Заказчик напоминает, что под сегодняшнюю дату уже выделены ресурсы и смежные команды.',
+          R3: 'Остаётся 45 минут. Руководитель напоминает, что другие отделы уже подстроились под сегодняшнее переключение.'
+        },
+        act3: [
+          {
+            mode: 'SW',
+            text: 'Подтвердить старт по рекомендации эксперта — его репутация и повторный просмотр совпали.'
+          },
+          {
+            mode: 'OK',
+            text: 'Запустить ограниченный пилот и заранее зафиксировать порог отклонения, при котором останавливаемся.'
+          },
+          {
+            mode: 'DC',
+            text: 'Принять решение о переносе старта до завершения новой полной проверки.'
+          },
+          {
+            mode: 'SC',
+            text: 'Оставшиеся 45 минут потратить на личную проверку исходных данных без лишних разговоров.'
+          },
+          {
+            mode: 'DW',
+            text: 'Позвать участников на короткий звонок и попросить каждого назвать главный риск, который он видит.'
+          }
+        ]
+      },
+      {
+        id: 'C6',
+        title: 'Кто проверял работу на стыке?',
+        pairIdx: 1,
+        intro: {
+          R1: 'В совместной работе двух подразделений случился сбой. В старой переписке никто явно не закрепил последнюю проверку. При заказчике руководитель соседнего блока говорит: «Мы свою часть сделали, конечный результат проверяли вы».',
+          R2: 'Две команды передавали друг другу работу, и на выходе пропустили ошибку. В переписке финальная проверка ни за кем не закреплена. На общем разборе коллега говорит: «Мы свою часть отдали, дальше проверяли вы».',
+          R3: 'В задаче на стыке двух отделов пропустили ошибку. В переписке не сказано, кто делает финальную проверку. При руководителе коллега говорит: «Мы свою часть сделали, проверка была на вашей команде».'
+        },
+        act2: [
+          {
+            mode: 'DC',
+            text: 'Показать переписку и попросить руководителя закрепить финальную проверку за соседней командой.',
+            bridge: 'Коллега открывает то же письмо: «Здесь написано только про передачу файла, а не про приёмку».'
+          },
+          {
+            mode: 'DW',
+            text: 'Предложить прямо сейчас при всех разобрать всю цепочку передачи по шагам.',
+            bridge: 'Руководитель уточняет, хватит ли оставшегося времени встречи, чтобы выйти на решение.'
+          },
+          {
+            mode: 'SW',
+            text: 'Взять ответственность на свою команду, чтобы не спорить при руководстве, и сразу заняться починкой.',
+            bridge: 'В протокол встречи записывают, что финальный контроль пропустила именно ваша команда.'
+          },
+          {
+            mode: 'SC',
+            text: 'Спокойно выслушать и после встречи самому поднять всю историю передачи задачи.',
+            bridge: 'Вас прямо спрашивают на встрече, согласны ли вы с такой формулировкой причины сбоя.'
+          },
+          {
+            mode: 'OK',
+            text: 'Вместе открыть переписку и проверить оба факта: кто передал работу и кто подтвердил приёмку.',
+            bridge: 'Видно, что передача была, а финальную проверку действительно никто не подтвердил.'
+          }
+        ],
+        strike: {
+          R1: 'Заказчик просит назвать сегодня одного человека, который ответит за следующий запуск.',
+          R2: 'Руководитель спрашивает: «Кто лично отвечает за то, чтобы на следующей сдаче ошибка не повторилась?»',
+          R3: 'Ваш руководитель просит к концу встречи сказать, кто проверит следующую передачу работы.'
+        },
+        act3: [
+          {
+            mode: 'DC',
+            text: 'Забрать финальную проверку под свой личный контроль и ввести правило сдачи через вас.'
+          },
+          {
+            mode: 'DW',
+            text: 'Попросить обе команды высказаться прямо сейчас, почему каждый считал проверку чужой задачей.'
+          },
+          {
+            mode: 'OK',
+            text: 'Вместе назначить одного ответственного за финальную приёмку и способ её подтверждения.'
+          },
+          {
+            mode: 'SW',
+            text: 'Согласиться, что за следующую проверку ответит ваша команда, чтобы быстрее закрыть вопрос.'
+          },
+          {
+            mode: 'SC',
+            text: 'Взять время до вечера, разобрать историю задач и прислать письменное предложение по регламенту.'
+          }
+        ]
+      }
+    ];
+
+    const NOTES = {
+      D1: {
+        scene: 'C1',
+        title: 'Коллега молчит сорок минут',
+        question: 'В двух-трёх словах или одном предложении: как вы объясняете эту паузу?',
+        hint: 'Здесь нет правильного ответа — ваша формулировка попадёт в личный отчёт как зеркало вашей первой реакции.',
+        placeholder: 'Например: скорее всего, сам сейчас пытается выбить людей у своего руководителя...'
+      },
+      D2: {
+        scene: 'C4',
+        title: 'Вас снова не позвали на встречу',
+        question: 'Почему, по-вашему, организатор принял решение и собрал следующую встречу без вас?',
+        hint: 'Этот ответ остаётся только у вас и помогает сравнить вашу догадку с реальными ограничениями второй стороны.',
+        placeholder: 'Например: торопился закрыть вопрос перед клиентом и не подумал про стыки...'
+      }
+    };
+
+    const MODES = {
+      DC: {
+        title: 'Жёсткий перехват',
+        label: 'Беру решение на себя',
+        shortAct: 'забираете управление на себя',
+        dotX: 112,
+        dotY: 96,
+        shapeType: 'DC',
+        shiftDesc: 'В обычном ритме вы открыты к обсуждению. Но когда давление повторяется, контур собирается в точку контроля: вы быстрее забираете руль и переходите на конкретные указания.',
+        strength: 'Вы вытаскиваете горящие задачи и не даёте работе рассыпаться, пока остальные растеряны и ждут решения сверху.',
+        cost: 'Коллеги рядом быстрее привыкают не приносить риски заранее — проще дотянуть до последнего, чем попасть под жёсткий перехват.',
+        step10: 'Поймали импульс всё переделать руками или резко закрыть спор — спросите себя: «Человек правда не справляется, или я сейчас просто хочу быстрее успокоиться?»',
+        phrase: '«Срок жёсткий, его не сдвинуть. Что ты можешь проверить сам и к какому часу вернёшься с ответом?»',
+        memoRisk: 'Приходите заранее, даже с сырыми вводными, и сразу говорите, какую часть берёте на себя и к какому часу вернётесь с решением.',
+        inviteQ: 'Когда срок горит и я сразу раздаю задачи, тебе так проще или лучше сначала свериться?'
+      },
+      SC: {
+        title: 'Ледяная дистанция',
+        label: 'Беру паузу и проверяю',
+        shortAct: 'берёте паузу и уходите в проверку',
+        dotX: 122,
+        dotY: 224,
+        shapeType: 'SC',
+        shiftDesc: 'В обычном ритме вы спокойно держите контакт. Под повторным давлением форма сжимается: эмоции отключаются, ответы становятся короче, а фокус уходит в личную проверку деталей.',
+        strength: 'Вы не срываетесь на крик, сохраняете трезвую голову и не принимаете импульсивных решений в пике спора.',
+        cost: 'Партнёры часто считывают вашу паузу как холод или скрытое несогласие, усиливают напор — и ключевые стыки ломаются в тишине.',
+        step10: 'Захотелось закрыть чат и молча всё перепроверить самому — спросите себя: «Я сейчас защищаю качество решения или просто ухожу от неприятного давления?»',
+        phrase: '«Вижу, что вопрос срочный. Мне нужно 20 минут в тишине проверить цифры — в 14:30 вернусь с ответом».',
+        memoRisk: 'Пришлите суть вопроса заранее и дайте 15–30 минут спокойно посмотреть детали до финального созвона — без давления в моменте.',
+        inviteQ: 'Когда я пишу «посмотрю», ты уже ставишь дату в план или ждёшь моего подтверждения?'
+      },
+      SW: {
+        title: 'Сверх-адаптация',
+        label: 'Принимаю вариант коллеги',
+        shortAct: 'уступаете ради сохранения контакта',
+        dotX: 256,
+        dotY: 220,
+        shapeType: 'SW',
+        shiftDesc: 'В обычном ритме вы точно чувствуете баланс команды. Когда напор растёт, контур мягко прогибается: вы быстрее соглашаетесь на лишний объём или сдвиг, чтобы не обострять отношения.',
+        strength: 'Вы умеете быстро снимать острый градус конфликта и сохранять рабочие отношения там, где другие сжигают мосты.',
+        cost: 'Быстрое «хорошо, берём» скрывает реальные ограничения — в итоге копится перегруз, а критичный риск всё равно всплывает позже.',
+        step10: 'Почувствовали импульс быстро согласиться, лишь бы закрыть напряжённый разговор — спросите себя: «От чего конкретно придётся отказаться, если я сейчас скажу да?»',
+        phrase: '«Понимаю срочность. Готов(а) взять это к пятнице, если мы сдвинем задачу Х — что для нас сейчас важнее?»',
+        memoRisk: 'Перед тем как записать за мной срочную задачу, спросите прямо, какую текущую работу придётся подвинуть ради неё.',
+        inviteQ: 'Когда я отвечаю «ладно, беру», ты слышишь твёрдое «да» или замечаешь, если я сомневаюсь?'
+      },
+      DW: {
+        title: 'Напористое сближение',
+        label: 'Предлагаю поговорить сразу',
+        shortAct: 'ускоряете прямой контакт и прояснение',
+        dotX: 254,
+        dotY: 108,
+        shapeType: 'DW',
+        shiftDesc: 'В обычном ритме вы легко наводите мосты. При паузах и неясности форма расширяется: хочется немедленно созвониться, проговорить всё голосом и добиться ясности здесь и сейчас.',
+        strength: 'Вы не даёте недосказанности копиться под ковром и искренне вкладываетесь в то, чтобы вернуть живой диалог.',
+        cost: 'Для коллег, которым нужна пауза на обдумывание, такая плотность контакта ощущается как давление — они отступают ещё дальше.',
+        step10: 'Поймали желание отправить третье сообщение подряд, пока собеседник молчит — спросите себя: «Мой напор сейчас помогает прояснить задачу или забирает у партнёра воздух?»',
+        phrase: '«Мне важен ответ сегодня. Не буду дёргать прямо сейчас — давай зафиксируем 15 минут в 17:00?»',
+        memoRisk: 'Если не можете говорить прямо сейчас, просто напишите точный час, когда вернётесь — этого достаточно, чтобы я не дёргал.',
+        inviteQ: 'Когда я сразу предлагаю созвониться, тебе так проще или хочется сначала подумать в тишине?'
+      },
+      OK: {
+        title: 'Устойчивая стыковка',
+        label: 'Договариваюсь о следующем шаге',
+        shortAct: 'удерживаете рамку и совместный следующий шаг',
+        dotX: 204,
+        dotY: 128,
+        shapeType: 'base',
+        shiftDesc: 'Даже на втором витке давления вы удерживаете рабочий баланс: не сваливаетесь ни в жёсткий перехват, ни в глухую оборону, а фиксируете конкретный следующий шаг с обеих сторон.',
+        strength: 'Вы сохраняете ясность в аврале и помогаете команде двигаться по коротким проверяемым договорённостям без лишнего шума.',
+        cost: 'Иногда собеседникам в панике кажется, что вам не хватает резкости, а за словом «договорились» каждый может услышать своё.',
+        step10: 'После фразы «договорились» сделайте паузу на 5 секунд и уточните: «Правильно ли я понимаю, что к трём часам ты приносишь Х, а я закрываю Y?»',
+        phrase: '«Что каждый из нас сделает до завтра и в какой час сверимся, что всё сходится?»',
+        memoRisk: 'Назовите, какую часть берёте на себя и где нужен мой ответ — тогда проще сразу выбрать, с чего начать.',
+        inviteQ: 'Когда мы заканчиваем разговор словами «договорились», мы оба одинаково видим следующий шаг?'
+      },
+      MIX: {
+        title: 'Гибкое переключение',
+        label: 'Меняю тактику под ситуацию',
+        shortAct: 'переключаетесь между разными способами',
+        dotX: 180,
+        dotY: 142,
+        shapeType: 'base',
+        shiftDesc: 'У вас нет одного жёсткого автопилота: в разных ситуациях вы переключаетесь между прямым разговором, паузой на проверку и перехватом инициативы.',
+        strength: 'Вы не застреваете в одной реакции и умеете подбирать способ действия под конкретных людей и масштаб риска.',
+        cost: 'Коллегам бывает сложнее заранее предсказать вашу реакцию в аврале: сегодня вы зовёте на звонок, а завтра уходите в тихую проверку.',
+        step10: 'В начале горящего обсуждения вслух назовите свой режим: «Сейчас мне нужно 15 минут проверить цифры» или «Давай сразу решим вдвоём».',
+        phrase: '«Мне сейчас лучше подумать отдельно или нам полезнее решить за 10 минут вместе?»',
+        memoRisk: 'Спросите прямо, что сейчас удобнее: быстро созвониться, взять время на проверку или сразу зафиксировать решение.',
+        inviteQ: 'Когда сроки горят, в какой момент нам лучше созвониться, а когда хватит короткого сообщения?'
+      }
+    };
+
+    const EXAMPLES = [
+      { name: 'Алексей', role: 'лид разработки', mode: 'SC', counts: [0, 4, 0, 1, 1] },
+      { name: 'Марина', role: 'ИТ-архитектор', mode: 'DC', counts: [4, 0, 0, 1, 1] },
+      { name: 'Денис', role: 'руководитель проектов', mode: 'SW', counts: [0, 1, 4, 0, 1] }
+    ];
+
+    const STORIES = {
+      'DC+SC': {
+        title: 'Один уже распределяет задачи, другой ещё проверяет срок',
+        summary: 'Вы ускоряетесь и сжимаете сроки, чтобы снять риск. Коллега остывает и уходит в проверку деталей, чтобы отвечать за свои цифры.',
+        usual: ['Успеем к пятнице? Мне уже нужно поставить дату.', 'Посмотрю.'],
+        clar: ['Когда сможешь сказать, реальна ли пятница?', 'До трёх проверю две задачи. Если не проходим, сразу напишу.'],
+        misreadA: ['Вам кажется', 'Коллега тянет время и уходит от ответственности.', 'На деле', 'Он перегружен давлением и через проверку деталей защищает качество своей работы.'],
+        misreadB: ['Коллеге кажется', 'Вы не доверяете его оценке и продавливаете сырой срок.', 'На деле', 'Вы не атакуете его экспертизу — вы пытаетесь быстрее закрыть внешний риск.'],
+        rules: [
+          'Отдельно называть дату сдачи и точный час, когда её сможете подтвердить.',
+          'Тот, кто берёт паузу, называет две вещи: что именно проверит и во сколько вернётся.',
+          'Если ждать уже нельзя, уточнять, какое решение обратимо и можно ли принять его сейчас.'
+        ]
+      },
+      'DC+SW': {
+        title: 'Один предлагает срок, другой отвечает «беру»',
+        summary: 'Согласие легко принять за подтверждение и срока, и всего объёма — а скрытый перегруз выстрелит перед самой сдачей.',
+        usual: ['Добавим ещё этот блок к пятнице?', 'Ладно, беру.'],
+        clar: ['Если добавим этот блок, что у тебя сдвинется?', 'До пятницы успею либо новый блок, либо старую задачу. Выберем?'],
+        misreadA: ['Вам кажется', 'Коллега полностью согласен с планом и берёт риски на себя.', 'На деле', 'Он сгладил острый угол в моменте, но внутри уже видит перегруз.'],
+        misreadB: ['Коллеге кажется', 'Вы не считаетесь с ресурсами и продавливаете свой темп.', 'На деле', 'Вы опираетесь на его «беру» и искренне не знаете о скрытых ограничениях.'],
+        rules: [
+          'До фиксации срока спросить прямо, какую текущую задачу придётся отложить.',
+          'Вместе выбрать приоритет, если обе задачи в одну неделю не помещаются.',
+          'После оценки объёма ещё раз подтвердить итоговую дату.'
+        ]
+      },
+      'DC+DW': {
+        title: 'Один уже выбрал план, другому ещё важно поговорить',
+        summary: 'Первому нужно быстрее запустить работу. У второго остался вопрос, от которого решение может измениться.',
+        usual: ['План такой. Я уже отправляю задачи команде.', 'Погоди, а мы можем сначала это обсудить?'],
+        clar: ['Первая часть уже в работе. Что ещё важно проверить?', 'Один вопрос по стыку. Если ответим сейчас, остальное можно запускать.'],
+        misreadA: ['Вам кажется', 'Коллега тормозит запуск лишними разговорами.', 'На деле', 'Он видит незакрытый стык и хочет снять риск до старта.'],
+        misreadB: ['Коллеге кажется', 'Вы единолично закрыли обсуждение и не слышите его.', 'На деле', 'Вы просто хотите скорее перейти от слов к понятным действиям.'],
+        rules: [
+          'Сразу разделять, что уже зафиксировано, а что ещё открыто для правки.',
+          'Перед звонком называть один главный вопрос, который может изменить план.',
+          'В конце разговора договариваться, кто сообщит команде общий итог.'
+        ]
+      },
+      'DW+SC': {
+        title: 'Одному легче созвониться, другому нужно время до разговора',
+        summary: 'Для одного быстрый звонок экономит время. Второму проще говорить, когда под рукой уже есть проверенные факты.',
+        usual: ['Давай созвонимся прямо сейчас?', 'Сейчас неудобно.'],
+        clar: ['Мне надо решить до пяти. Когда удобно поговорить?', 'В четыре. До этого успею проверить цифры и пришлю их тебе.'],
+        misreadA: ['Вам кажется', 'Коллега закрывается и игнорирует срочную проблему.', 'На деле', 'Ему нужно 20 минут тишины, чтобы прийти на разговор с фактами.'],
+        misreadB: ['Коллеге кажется', 'Вы дёргаете его на эмоциях и мешаете разобраться.', 'На деле', 'Вам просто нужна ясность, что вопрос не завис в воздухе.'],
+        rules: [
+          'В приглашении на звонок писать один конкретный вопрос, который нужно решить.',
+          'В ответ на «сейчас не могу» сразу предлагать точное время разговора.',
+          'Если вопрос помещается в две строки, сначала отправить их в чат.'
+        ]
+      },
+      'DW+SW': {
+        title: 'Один хочет обсудить подробнее, второй готов согласиться',
+        summary: 'Быстрое «давай» может закончить разговор раньше, чем прозвучит реальное сомнение.',
+        usual: ['Давай сейчас созвонимся и пройдём всё ещё раз?', 'Да, давай.'],
+        clar: ['Есть что-то, с чем ты пока не согласен? Можно и без звонка.', 'Есть один вопрос про пятницу. Его бы обсудить, а остальное понятно.'],
+        misreadA: ['Вам кажется', 'Коллега полностью поддерживает идею.', 'На деле', 'Он согласился, чтобы не тратить время на спор.'],
+        misreadB: ['Коллеге кажется', 'Вам важно услышать полное одобрение.', 'На деле', 'Вы ищете честную обратную связь, чтобы не ошибиться.'],
+        rules: [
+          'До назначения звонка спросить, что именно в плане вызывает сомнение.',
+          'Называть хотя бы одно условие, от которого зависит ваше согласие.',
+          'Заканчивать разговор сразу, как только договорились по этому условию.'
+        ]
+      },
+      'SC+SW': {
+        title: 'Один берёт паузу, второй уже согласился',
+        summary: 'После двух коротких сообщений оба могут решить, что договорились — хотя один ещё проверяет, а второй уже строит планы.',
+        usual: ['Посмотрю, что там с пятницей.', 'Хорошо, беру остальное.'],
+        clar: ['Я пока только проверяю, реальна ли пятница. Скажу до обеда.', 'Тогда до обеда я только подготовлю материалы. Дату скажем после твоего ответа.'],
+        misreadA: ['Вам кажется', 'Коллега спокойно ждёт итогов вашей проверки.', 'На деле', 'Он уже перестраивает свою работу под предварительную дату.'],
+        misreadB: ['Коллеге кажется', 'Вы уже подтвердили срок с небольшими оговорками.', 'На деле', 'Вы взяли паузу именно потому, что срок ещё не подтверждён.'],
+        rules: [
+          'Явно разделять, что уже можно передавать в работу, а что ждёт проверки.',
+          'Фиксировать в чате, какой вопрос пока открыт и кто за него отвечает.',
+          'Не считать слово «посмотрю» подтверждением даты.'
+        ]
+      },
+      'DC+DC': {
+        title: 'У каждого уже есть свой план',
+        summary: 'Оба готовы взять управление на себя — команде легко получить два разных поручения одновременно.',
+        usual: ['У меня люди уже чинят ошибку.', 'А я жду от них готовый показ к обеду.'],
+        clar: ['У нас на одних людей две задачи. Что потеряем, если сдвинем показ?', 'Клиенту нужен один экран. Оставим одного человека на него, остальных — на ошибку.'],
+        misreadA: ['Вам кажется', 'Коллега перехватывает управление и ломает ваш план.', 'На деле', 'Он так же спасает результат в своей зоне ответственности.'],
+        misreadB: ['Коллеге кажется', 'Вы продавливаете свой приоритет без учёта его рисков.', 'На деле', 'Вы пытаетесь удержать внешнее обязательство, за которое отвечаете.'],
+        rules: [
+          'Сразу сверять, не завязаны ли две срочные задачи на одних и тех же людей.',
+          'До поручений команде сравнить цену переноса каждой из двух задач.',
+          'Договариваться, кто один отправит команде итоговый порядок действий.'
+        ]
+      },
+      'SC+SC': {
+        title: 'Оба взяли время подумать',
+        summary: 'Пауза удобна обоим, но момент возврата может остаться неназванным — и вопрос зависнет в тишине.',
+        usual: ['Я посмотрю расчёт.', 'Я тоже ещё проверю со своей стороны.'],
+        clar: ['Я проверю объём до двух. Ты посмотришь зависимости?', 'Да. В два обменяемся выводами, даже если не всё будет ясно.'],
+        misreadA: ['Вам кажется', 'Коллега вернётся, как только закончит свою часть.', 'На деле', 'Он может ждать первого шага от вас, чтобы не торопить.'],
+        misreadB: ['Коллеге кажется', 'Вы тоже ещё не готовы к обсуждению.', 'На деле', 'Оба уже собрали факты, но не назначили точку сверки.'],
+        rules: [
+          'Сразу делить, кто какой узел проверяет, чтобы не дублировать работу.',
+          'Назначать точный час следующего сообщения в чате.',
+          'В назначенное время писать даже с промежуточным выводом.'
+        ]
+      },
+      'SW+SW': {
+        title: 'Оба готовы уступить. Кто тогда выберет?',
+        summary: 'Иногда приятно быстро договориться, но бывает, что каждый уступил из уважения к другому — и выбрали неудобный вариант.',
+        usual: ['Как тебе удобнее, так и сделаем.', 'Мне тоже подходит любой вариант.'],
+        clar: ['Если смотреть по нагрузке, мне удобнее в пятницу. А у тебя что упирается в четверг?', 'В четверг свободен специалист. Давай проверку сделаем тогда, а сдачу в пятницу.'],
+        misreadA: ['Вам кажется', 'Коллеге действительно всё равно, какой вариант выбрать.', 'На деле', 'Он уступает, чтобы не создавать вам лишних сложностей.'],
+        misreadB: ['Коллеге кажется', 'Вам тоже подходит любой график.', 'На деле', 'Оба промолчали про свои реальные ограничения.'],
+        rules: [
+          'До согласия по очереди назвать свой предпочтительный вариант.',
+          'Уточнить по одному реальному ограничению с каждой стороны.',
+          'Записать выбранный вариант и того, кто его финально подтвердит.'
+        ]
+      },
+      'DW+DW': {
+        title: 'Оба хотят поговорить сразу',
+        summary: 'Живой разговор нужен обоим, хотя каждый может ждать от него ответа на свой вопрос.',
+        usual: ['Созвонимся? Мне надо назвать срок.', 'Да. Я как раз хочу обсудить, почему вырос объём.'],
+        clar: ['У нас два вопроса. Сначала разберём объём, потом назовём срок?', 'Давай. Покажу две новые задачи и решим, что можно отложить.'],
+        misreadA: ['Вам кажется', 'Коллега готов сразу подтвердить дату на звонке.', 'На деле', 'Он идёт обсуждать причины роста объёма.'],
+        misreadB: ['Коллеге кажется', 'Вы готовы пересмотреть рамки задачи.', 'На деле', 'Вам нужно выйти со звонка с конкретным сроком.'],
+        rules: [
+          'В начале звонка вслух назвать оба вопроса на повестке.',
+          'Выбрать, от какого ответа зависит второй вопрос.',
+          'В конце записать в чат, что решили и кто вернётся с остальным.'
+        ]
+      },
+      OK: {
+        title: 'Что именно вы уже согласовали?',
+        summary: 'Даже после конструктивного разговора можно разойтись с разным пониманием следующего шага.',
+        usual: ['Тогда в пятницу вернёмся к вопросу?', 'Договорились.'],
+        clar: ['В пятницу мы сверяем черновик или уже отдаём готовое?', 'Сверяем черновик утром. После этого подтвердим день сдачи.'],
+        misreadA: ['Вам кажется', 'Слово «договорились» означает финальную готовность к пятнице.', 'На деле', 'Коллега имеет в виду промежуточную сверку.'],
+        misreadB: ['Коллеге кажется', 'Вы оба ждёте к пятнице рабочий черновик.', 'На деле', 'Ожидания по глубине готовности не проговорили вслух.'],
+        rules: [
+          'Уточнять, какой именно артефакт ждёте к следующей встрече.',
+          'Называть одного ответственного за каждый следующий шаг.',
+          'Договариваться, как предупредите друг друга, если срок окажется под угрозой.'
+        ]
+      },
+      MIX: {
+        title: 'В какой момент вам нужен ответ друг от друга?',
+        summary: 'В ваших ответах нет одного шаблона на все случаи — проще договориться на примере одной реальной переписки.',
+        usual: ['Сможешь посмотреть сегодня?', 'Да, посмотрю.'],
+        clar: ['Мне к четырём нужен окончательный ответ или пока хватит оценки?', 'Пока оценки. Если понадобится ещё время, сразу напишу.'],
+        misreadA: ['Вам кажется', 'Коллега взял задачу в работу и вернётся с решением.', 'На деле', 'Он только пообещал взглянуть, когда появится окно.'],
+        misreadB: ['Коллеге кажется', 'Срочность терпит до конца дня.', 'На деле', 'От его ответа зависит ваш следующий шаг.'],
+        rules: [
+          'Вспомнить одну недавнюю переписку, где вы поняли друг друга по-разному.',
+          'Различать просьбу «посмотреть» и просьбу «подтвердить срок».',
+          'Оговаривать точное время ответа, если от него зависит работа второго.'
+        ]
+      }
+    };
+
+    const MODE_ORDER = ['DC', 'SC', 'SW', 'DW', 'OK'];
+    const DISPLAY_ORDER = ['DC', 'DW', 'SC', 'SW', 'OK', 'MIX'];
+    const SCALE = ['Точно А', 'Скорее А', 'Поровну', 'Скорее Б', 'Точно Б'];
+    const SESSION_KEY = 'stress-switch-glass-v3';
+
+    const own = (obj, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(obj, k);
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const isInt = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+    const clone = v => JSON.parse(JSON.stringify(v));
+
+    function fresh() {
+      return {
+        screen: 'welcome',
+        stage: 'role',
+        anchorIdx: 0,
+        pairIdx: 0,
+        sceneIdx: 0,
+        phase: 'act2',
+        name: '',
+        role: '',
+        anchors: {},
+        answers: {},
+        choices: {},
+        notes: { D1: '', D2: '' },
+        tab: 'profile',
+        invite: null,
+        partner: null,
+        isDemo: false,
+        examplePair: false,
+        mapState: 'pressure',
+        pairViewMode: 'usual',
+        openScaleIdx: 0,
+        started: false
+      };
+    }
+
+    function noteId(sceneIdx) {
+      return sceneIdx === 0 ? 'D1' : sceneIdx === 3 ? 'D2' : '';
+    }
+
+    function complete(s) {
+      return ROLES.some(r => r.id === s.role) &&
+        ANCHORS.every(a => isInt(s.anchors[a.id], 1, 5)) &&
+        PAIRS.every(p => isInt(s.answers[p.id], 1, 5)) &&
+        SCENES.every(sc => {
+          const v = s.choices[sc.id];
+          return v && isInt(v.first, 0, 4) && isInt(v.last, 0, 4);
+        }) &&
+        Object.keys(NOTES).every(k => typeof s.notes[k] === 'string' && s.notes[k].trim().length >= 5);
+    }
+
+    function readSession() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (!raw || raw.v !== 3 || !raw.state || !raw.state.started || raw.state.isDemo) return null;
+        const s = Object.assign(fresh(), raw.state);
+        if (!['context', 'pairs', 'scenes', 'open', 'report', 'dyadic'].includes(s.screen)) return null;
+        if (['report', 'dyadic'].includes(s.screen) && !complete(s)) return null;
+        if (s.screen === 'open' && !noteId(s.sceneIdx)) return null;
+        if (s.invite) s.invite = readParticipant(s.invite);
+        if (s.partner) s.partner = readParticipant(s.partner);
+        if (s.screen === 'dyadic' && !s.partner) s.screen = 'report';
+        return s;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    let state = fresh();
+    let shared = null;
+    let returnState = null;
+    let decodedError = false;
+    let toastTimer = null;
+
+    function save() {
+      if (!state.started || state.isDemo || shared || state.screen === 'welcome') return;
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ v: 3, state }));
+      } catch (_) {}
+    }
+
+    function most(counts) {
+      const high = Math.max(...counts);
+      const top = MODE_ORDER.filter((_, i) => counts[i] === high);
+      return high > 0 && top.length === 1 ? top[0] : 'MIX';
+    }
+
+    function inScenes(n) {
+      return [
+        'ни в одной из шести ситуаций',
+        'в 1 ситуации из 6',
+        'в 2 ситуациях из 6',
+        'в 3 ситуациях из 6',
+        'в 4 ситуациях из 6',
+        'в 5 ситуациях из 6',
+        'во всех 6 ситуациях'
+      ][n] || '';
+    }
+
+    function buildProfile(s) {
+      if (!complete(s)) return null;
+      const before = [0, 0, 0, 0, 0];
+      const after = [0, 0, 0, 0, 0];
+      const changes = new Map();
+
+      const scenes = SCENES.map(sc => {
+        const ch = s.choices[sc.id];
+        const first = sc.act2[ch.first];
+        const last = sc.act3[ch.last];
+        before[MODE_ORDER.indexOf(first.mode)]++;
+        after[MODE_ORDER.indexOf(last.mode)]++;
+        const key = first.mode + '/' + last.mode;
+        if (first.mode !== last.mode) {
+          changes.set(key, (changes.get(key) || 0) + 1);
+        }
+        return { sc, first, last, key };
+      });
+
+      const changed = scenes.filter(x => x.first.mode !== x.last.mode);
+      const sorted = Array.from(changes.entries()).sort((a, b) => b[1] - a[1]);
+      const sole = sorted.length && (!sorted[1] || sorted[0][1] > sorted[1][1]);
+      const key = sole ? sorted[0][0] : '';
+      const example = (key && changed.find(x => x.key === key)) || changed[0] || scenes[0];
+
+      // Вычисляем уровень устойчивости (Карточка 1)
+      let level = 'SECOND_CIRCLE';
+      if (changed.length <= 1) level = 'STEADY';
+      else if (changed.length >= 4) level = 'FAST_OVERHEAT';
+
+      // Вычисляем когнитивный фильтр (Карточка 2)
+      let lens = 'TEL';
+      if (s.answers.B03 > 3 || s.answers.B12 < 3) lens = 'PE';
+      else if (s.answers.B07 > 3 && s.answers.B05 > 3) lens = 'PM';
+      else if (changed.length <= 1 && s.answers.B01 < 3) lens = 'MAT';
+
+      // Вычисляем фильтр доверия (Карточка 3)
+      let trust = 'TR';
+      if (s.answers.B11 < 3 || s.answers.B09 < 3) trust = 'MIS';
+      else if (s.answers.B10 < 3 && s.answers.B11 > 3) trust = 'CRED';
+
+      let headline = '';
+      let gapSummary = '';
+      if (!changed.length) {
+        headline = 'Вы держите один выбранный подход во всех шести ситуациях';
+        gapSummary = 'Между вашим спокойным выбором и реакцией на второй удар почти нет разрыва: коллегам легко предсказать ваш шаг, но в пике давления может не хватать запасного режима.';
+      } else if (sole) {
+        const [from, to] = key.split('/');
+        headline = 'Сначала вы ' + MODES[from].shortAct + ', а после второго удара ' + MODES[to].shortAct;
+        gapSummary = 'Этот сдвиг повторился ' + inScenes(sorted[0][1]) + '. В спокойных вопросах вы чаще выбираете баланс, но когда давление приходит повторно, срабатывает ваш основной защитный автопилот.';
+      } else {
+        headline = 'В разных ситуациях вы переключаетесь по-разному';
+        gapSummary = 'Вы изменили тактику после второго удара ' + inScenes(changed.length) + '. В зависимости от ставки вы чередуете несколько способов реакции.';
+      }
+
+      // Поправка на культуру среды
+      const dirVal = s.anchors.A_DIR;
+      let envNote = 'Среда со смешанными правилами: ориентировались на разницу между вашим первым ходом и реакцией на повторное давление.';
+      if (dirVal >= 4) {
+        envNote = 'Поправка на вашу среду: прямой спор у вас является рабочей нормой, поэтому резкость в первом ходе не засчитана за срыв.';
+      } else if (dirVal <= 2) {
+        envNote = 'Поправка на вашу среду: у вас принято смягчать острые углы, поэтому аккуратная формулировка в первом ходе учтена как норма вашей культуры.';
+      }
+
+      return {
+        name: s.name.trim(),
+        mode: most(after),
+        counts: after,
+        before,
+        scenes,
+        example,
+        changed: changed.length,
+        level,
+        lens,
+        trust,
+        headline,
+        gapSummary,
+        envNote
+      };
+    }
+
+    function declared(s, idx) {
+      const pair = PAIRS[idx];
+      const v = s.answers[pair.id];
+      const answer = v === 3
+        ? 'Поровну между А и Б'
+        : v < 3 ? pair.a : pair.b;
+      return { prompt: pair.prompt, answer, strength: SCALE[v - 1], value: v };
+    }
+
+    function demoState() {
+      const s = fresh();
+      s.name = 'Саша';
+      s.role = 'R2';
+      s.isDemo = true;
+      s.screen = 'report';
+      s.anchors = { A_DIR: 4, A_PWR: 3, A_ERR: 3 };
+      PAIRS.forEach((p, i) => {
+        s.answers[p.id] = [4, 2, 1, 3, 2, 4, 1, 5, 4, 2, 4, 2][i];
+      });
+      SCENES.forEach((sc, i) => {
+        const m1 = ['OK', 'OK', 'SC', 'DW', 'OK', 'SC'][i];
+        const m2 = ['DC', 'DC', 'SC', 'DW', 'DC', 'OK'][i];
+        s.choices[sc.id] = {
+          first: sc.act2.findIndex(o => o.mode === m1),
+          last: sc.act3.findIndex(o => o.mode === m2)
+        };
+      });
+      s.notes = {
+        D1: 'Скорее всего, у коллеги сейчас нет цифр и он сам пытается выбить людей у своего лида.',
+        D2: 'Похоже, решение нужно было дать клиенту за 15 минут. Я бы просто попросил звать меня на 10 минут по стыкам.'
+      };
+      return s;
+    }
+
+    /* Кодирование и чтение ссылок-ключей без сервера */
+    function pack(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function unpack(token) {
+      if (!/^[A-Za-z0-9_-]{1,2400}$/.test(token)) return null;
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function participant(p) {
+      return { n: p.name.trim().slice(0, 40), m: p.mode, c: p.counts.slice() };
+    }
+
+    function readParticipant(raw) {
+      if (!raw || typeof raw.n !== 'string' || raw.n.length > 80 || !own(MODES, raw.m)) return null;
+      const n = raw.n.trim().slice(0, 40);
+      if (raw.c !== undefined) {
+        if (!Array.isArray(raw.c) || raw.c.length !== 5 || !raw.c.every(v => isInt(v, 0, 6)) ||
+            raw.c.reduce((a, b) => a + b, 0) !== 6 || most(raw.c) !== raw.m) return null;
+        return { n, m: raw.m, c: raw.c.slice() };
+      }
+      return { n, m: raw.m };
+    }
+
+    function readShare(raw) {
+      if (typeof raw !== 'string') return null;
+      const str = raw.trim();
+      const match = str.match(/(?:[#?](pair|partner|together)=|\b(SS1|SS2)-)([A-Za-z0-9_-]+)/);
+      if (!match && !/^[A-Za-z0-9_-]{8,2400}$/.test(str)) return null;
+      const obj = unpack(match ? match[3] : str);
+      if (!obj || typeof obj !== 'object') return null;
+      const together = match && (match[1] === 'together' || match[2] === 'SS2');
+      if (together) {
+        const a = readParticipant(obj.a);
+        const b = readParticipant(obj.b);
+        return a && b ? { both: { a, b } } : null;
+      }
+      const person = readParticipant(obj);
+      return person ? { person } : null;
+    }
+
+    function publicBase() {
+      if (!/^https?:$/.test(location.protocol)) return '';
+      const host = location.hostname.toLowerCase();
+      if (!host.includes('.') || /^127\.|^10\.|^192\.168\.|\.localhost$/.test(host)) return '';
+      return location.origin + location.pathname;
+    }
+
+    function buildLink(kind, data) {
+      const base = publicBase();
+      const token = pack(data);
+      return base ? base + (kind === 'together' ? '#together=' : '#pair=') + token : (kind === 'together' ? 'SS2-' : 'SS1-') + token;
+    }
+
+    function pairView() {
+      if (shared) return shared;
+      const mine = buildProfile(state);
+      return mine && state.partner ? { a: state.partner, b: participant(mine) } : null;
+    }
+
+    function namedPair(pair) {
+      const a = { ...pair.a };
+      const b = { ...pair.b };
+      a.n = a.n || (b.n ? 'Коллега' : 'Участник 1');
+      b.n = b.n || (a.n === 'Участник 1' ? 'Участник 2' : 'Коллега');
+      if (a.n === b.n) { a.n += ' (1)'; b.n += ' (2)'; }
+      return { a, b };
+    }
+
+    function pairStory(raw) {
+      const p = namedPair(raw);
+      const [a, b] = [p.a, p.b].sort((x, y) => DISPLAY_ORDER.indexOf(x.m) - DISPLAY_ORDER.indexOf(y.m));
+      const key = [a.m, b.m].includes('MIX') ? 'MIX' : [a.m, b.m].includes('OK') ? 'OK' : a.m + '+' + b.m;
+      return { a, b, story: STORIES[key] || STORIES.MIX, key };
+    }
+
+    /* Морфинг / 2D-карта сдвига */
+    const SHAPE_POINTS = 72;
+    function sampleContour(type, cx, cy, scale) {
+      const pts = [];
+      for (let i = 0; i < SHAPE_POINTS; i++) {
+        const a = (i / SHAPE_POINTS) * Math.PI * 2;
+        let r = 1.0;
+        let ox = 0;
+        let oy = 0;
+        if (type === 'base') {
+          r = 1.0 + 0.025 * Math.sin(3 * a) + 0.015 * Math.cos(2 * a);
+        } else if (type === 'DC') {
+          const dir = a + Math.PI * 0.72;
+          r = 0.85 + 0.36 * Math.pow(Math.max(0, Math.cos(dir)), 2.1) - 0.14 * Math.pow(Math.max(0, -Math.cos(dir)), 1.5);
+          ox = -0.09;
+          oy = -0.10;
+        } else if (type === 'SC') {
+          const hex = Math.cos(Math.PI / 6) / Math.cos(((a % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6);
+          r = 0.78 * (0.82 + 0.18 * hex);
+          ox = -0.06;
+          oy = 0.06;
+        } else if (type === 'SW') {
+          r = 0.94 + 0.14 * Math.sin(a) - 0.11 * Math.cos(2 * a);
+          ox = 0.07;
+          oy = 0.10;
+        } else if (type === 'DW') {
+          r = 0.96 + 0.14 * Math.cos(5 * a);
+          ox = 0.08;
+          oy = -0.06;
+        }
+        pts.push([cx + (Math.cos(a) * r + ox) * scale, cy + (Math.sin(a) * r + oy) * scale]);
+      }
+      return pts;
+    }
+
+    function smoothPath(pts) {
+      const n = pts.length;
+      let d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % n];
+        const p3 = pts[(i + 2) % n];
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+      }
+      return d + ' Z';
+    }
+
+    function renderShiftMap(p) {
+      const m = MODES[p.mode];
+      const isPressure = state.mapState === 'pressure';
+      const basePts = sampleContour('base', 180, 160, 72);
+      const stressPts = sampleContour(m.shapeType, 180, 160, 82);
+      const activePts = isPressure ? stressPts : basePts;
+      const innerPts = activePts.map(([x, y]) => [180 + (x - 180) * 0.72, 160 + (y - 160) * 0.72]);
+
+      const strokeCol = isPressure ? '#C26D1F' : '#2563EB';
+      const dotX = isPressure ? m.dotX : 212;
+      const dotY = isPressure ? m.dotY : 138;
+
+      return (
+        '<div class="glass-strong" style="padding:22px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<div>' +
+              '<div class="eyebrow" style="margin-bottom:2px;">Карта сдвига</div>' +
+              '<h3 style="margin:0;">Как меняется ваша позиция</h3>' +
+            '</div>' +
+            '<div class="state-toggle no-print">' +
+              '<button type="button" class="state-toggle-btn ' + (!isPressure ? 'is-cobalt' : '') + '" data-map-state="calm">Обычный ритм</button>' +
+              '<button type="button" class="state-toggle-btn ' + (isPressure ? 'is-amber' : '') + '" data-map-state="pressure">Под давлением</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<svg viewBox="0 0 360 318" style="width:100%;max-height:290px;display:block;margin:0 auto;" role="img" aria-label="Карта сдвига поведения">' +
+            '<defs>' +
+              '<linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="' + strokeCol + '" stop-opacity="0.30"/>' +
+                '<stop offset="100%" stop-color="' + (isPressure ? '#F59E0B' : '#60A5FA') + '" stop-opacity="0.12"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<circle cx="180" cy="160" r="106" fill="rgba(237,243,250,0.55)" stroke="rgba(30,58,138,0.09)"/>' +
+            '<circle cx="180" cy="160" r="66" fill="none" stroke="rgba(30,58,138,0.07)" stroke-dasharray="3 4"/>' +
+            '<line x1="62" y1="160" x2="298" y2="160" stroke="rgba(30,58,138,0.13)"/>' +
+            '<line x1="180" y1="42" x2="180" y2="278" stroke="rgba(30,58,138,0.13)"/>' +
+
+            '<text x="180" y="24" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Manrope,sans-serif">Беру управление</text>' +
+            '<text x="180" y="302" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" font-family="Manrope,sans-serif">Уступаю инициативу</text>' +
+            '<text x="8" y="155" fill="#64748B" font-size="9.5" font-weight="600" font-family="Manrope,sans-serif">Дистанция</text>' +
+            '<text x="8" y="168" fill="#64748B" font-size="9.5" font-weight="600" font-family="Manrope,sans-serif">и жёсткость</text>' +
+            '<text x="352" y="155" text-anchor="end" fill="#64748B" font-size="9.5" font-weight="600" font-family="Manrope,sans-serif">Контакт</text>' +
+            '<text x="352" y="168" text-anchor="end" fill="#64748B" font-size="9.5" font-weight="600" font-family="Manrope,sans-serif">и поддержка</text>' +
+
+            /* Пунктирный контур спокойного ритма */
+            '<path d="' + smoothPath(basePts) + '" fill="none" stroke="rgba(37,99,235,0.28)" stroke-width="1.3" stroke-dasharray="4 4"/>' +
+            /* Активный контур */
+            '<path d="' + smoothPath(activePts) + '" fill="url(#mapGrad)" stroke="' + strokeCol + '" stroke-width="2.2"/>' +
+            '<path d="' + smoothPath(innerPts) + '" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.3"/>' +
+
+            (isPressure ? '<path d="M 212 138 Q 178 96 ' + dotX + ' ' + dotY + '" fill="none" stroke="' + strokeCol + '" stroke-width="2" stroke-dasharray="3 3"/>' : '') +
+            '<circle cx="212" cy="138" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>' +
+            '<circle cx="' + dotX + '" cy="' + dotY + '" r="7" fill="' + strokeCol + '" stroke="#FFFFFF" stroke-width="2.5"/>' +
+          '</svg>' +
+
+          '<p class="fine" style="margin-top:8px;text-align:center;">' +
+            (isPressure
+              ? 'Пунктир — ваш спокойный ритм. Сплошная форма показывает, куда смещается фокус под двойным давлением.'
+              : 'В спокойном ритме вы держите широкий обзор и гибко балансируете между инициативой и диалогом.') +
+          '</p>' +
+        '</div>'
+      );
+    }
+
+    function renderNav() {
+      const root = document.getElementById('top-nav');
+      const isHome = state.screen === 'welcome';
+      if (isHome) {
+        root.innerHTML =
+          '<div class="nav-inner">' +
+            '<button type="button" class="brand" data-action="home">' +
+              '<span class="brand-mark" aria-hidden="true">↗</span>' +
+              '<span>Стресс-переключатель</span>' +
+            '</button>' +
+            '<button type="button" class="btn-secondary" style="min-height:38px;padding:7px 14px;font-size:13px;" data-action="demo">Пример отчёта</button>' +
+          '</div>';
+        return;
+      }
+
+      const chapIdx = state.screen === 'context' ? 0 : state.screen === 'pairs' ? 1 : ['scenes', 'open'].includes(state.screen) ? 2 : 3;
+      const chapters = ['1. Контекст', '2. Выбор', '3. Ситуации', '4. Разбор'].map((label, i) => {
+        const cls = i === chapIdx ? 'is-active' : i < chapIdx ? 'is-done' : '';
+        return '<span class="chap-item ' + cls + '">' + (i === chapIdx ? '<span class="chap-dot"></span>' : '') + label + '</span>';
+      }).join('<span style="color:#CBD5E1;">·</span>');
+
+      const stepMap = {
+        context: state.stage === 'role' ? 'Шаг 1 из 2 · Роль' : 'Шаг 2 из 2 · Вопрос ' + (state.anchorIdx + 1) + ' из 3',
+        pairs: 'Пара ' + (state.pairIdx + 1) + ' из 12',
+        scenes: 'Ситуация ' + (state.sceneIdx + 1) + ' из 6',
+        open: 'Заметка ' + (state.sceneIdx === 0 ? '1' : '2') + ' из 2',
+        report: state.isDemo ? 'Пример отчёта' : 'Личный разбор',
+        dyadic: 'Разбор для двоих'
+      };
+
+      root.innerHTML =
+        '<div class="nav-inner">' +
+          '<button type="button" class="brand" data-action="home">' +
+            '<span class="brand-mark" aria-hidden="true">↗</span>' +
+            '<span>Стресс-переключатель</span>' +
+          '</button>' +
+          '<div class="chapters-inline">' + chapters + '</div>' +
+          '<span class="step-badge">' + (stepMap[state.screen] || '') + '</span>' +
+        '</div>';
+    }
+
+    function renderWelcome() {
+      const draft = readSession();
+      const hasComplete = draft && complete(draft);
+      const inv = state.invite;
+
+      const inviteBanner = inv
+        ? '<div class="glass" style="padding:16px 20px;margin-bottom:18px;border-left:4px solid #2563EB;background:rgba(239,246,255,0.9);">' +
+            '<strong>' + (inv.n ? 'Вас пригласил(а) ' + esc(inv.n) + '.' : 'Коллега пригласил вас свериться.') + '</strong> ' +
+            (hasComplete
+              ? 'В этой вкладке уже есть ваш результат — можно сразу открыть общий разбор.'
+              : 'Пройдите тест до конца — откроется ваш личный разбор и общая карта для двоих.') +
+          '</div>'
+        : '';
+
+      const resumeBtn = draft
+        ? '<button type="button" class="btn-primary" data-action="resume">' +
+            (hasComplete ? (inv ? 'Открыть общий разбор' : 'Открыть мой результат') : 'Продолжить с того же места') +
+          '</button>'
+        : '';
+
+      return (
+        '<section>' +
+          inviteBanner +
+          (decodedError ? '<div class="glass" style="padding:14px 18px;margin-bottom:16px;border-left:4px solid #C26D1F;">Ссылка приглашения не прочиталась. Попросите коллегу прислать её ещё раз или пройдите тест самостоятельно.</div>' : '') +
+          '<div class="glass-strong hero-card grid-hero">' +
+            '<div>' +
+              '<div class="eyebrow">Диагностика рабочих разговоров</div>' +
+              '<h1>Как с вами работать, когда сроки горят?</h1>' +
+              '<p class="lead">12 рабочих дилемм и 6 ситуаций с развитием давления. Подойдёт руководителям, архитекторам, продактам, аналитикам и всем, кто отвечает за результат на стыке команд.</p>' +
+              '<p class="fine">В спокойном ритме почти все мы легко договариваемся. Тест покажет, что меняется, когда сроки сжаты и прилетает повторный удар — и как заранее настроить работу с коллегами.</p>' +
+
+              '<label class="field-label" for="user-name">Имя в отчёте <span>· по желанию</span></label>' +
+              '<input id="user-name" type="text" maxlength="40" placeholder="Например, Света" value="' + esc(state.name) + '" style="max-width:300px;" />' +
+
+              '<div class="actions-row">' +
+                resumeBtn +
+                '<button type="button" class="' + (draft ? 'btn-secondary' : 'btn-primary') + '" data-action="start">' +
+                  (draft ? 'Начать заново' : 'Начать тест') +
+                '</button>' +
+                '<button type="button" class="link-btn" data-action="demo">Посмотреть пример отчёта</button>' +
+              '</div>' +
+
+              '<p class="fine" style="margin-top:14px;">Без регистрации и сервера: расчёт идёт локально в вашем браузере, ответы не покидают устройство.</p>' +
+            '</div>' +
+
+            '<aside class="sample-box">' +
+              '<div>' +
+                '<div class="eyebrow" style="margin-bottom:6px;">Зачем проходить вдвоём</div>' +
+                '<h3 style="margin-bottom:12px;">Что значит «посмотрю»?</h3>' +
+                '<div style="display:flex;flex-direction:column;gap:8px;">' +
+                  '<div class="bubble">Успеем сдать к пятнице?</div>' +
+                  '<div class="bubble reply">Посмотрю.</div>' +
+                '</div>' +
+                '<p class="fine" style="margin-top:12px;color:#334155;">Один уже поставил пятницу в план. Второй собирается только проверить объём. В конце вы получите точную фразу, которая снимает такие расхождения.</p>' +
+              '</div>' +
+
+              '<div style="display:flex;flex-direction:column;gap:8px;">' +
+                '<div class="feature-mini">' +
+                  '<strong style="font-size:13px;display:block;margin-bottom:2px;">1. Карта вашего сдвига</strong>' +
+                  '<span class="fine">Разница между тем, как вы думаете в покое и как действуете на втором витке давления.</span>' +
+                '</div>' +
+                '<div class="feature-mini">' +
+                  '<strong style="font-size:13px;display:block;margin-bottom:2px;">2. Памятка для команды и шаг на 10 секунд</strong>' +
+                  '<span class="fine">Короткая фраза, которая помогает не сорваться в аврале.</span>' +
+                '</div>' +
+                '<div class="feature-mini">' +
+                  '<strong style="font-size:13px;display:block;margin-bottom:2px;">3. Сверка с коллегой по ссылке</strong>' +
+                  '<span class="fine">Общий разбор вашей пары без раскрытия личных ответов.</span>' +
+                '</div>' +
+              '</div>' +
+            '</aside>' +
+          '</div>' +
+
+          '<details class="glass" style="margin-top:16px;padding:16px 20px;">' +
+            '<summary style="font-family:\'Manrope\',sans-serif;font-weight:700;font-size:14px;color:var(--cobalt-dark);">У меня уже есть ссылка-приглашение от коллеги</summary>' +
+            '<label class="field-label" for="share-input">Вставьте ссылку или сообщение целиком</label>' +
+            '<textarea id="share-input" rows="2" placeholder="Вставьте сюда ссылку с #pair=..."></textarea>' +
+            '<div class="actions-row" style="margin-top:10px;">' +
+              '<button type="button" class="btn-secondary" data-action="read-code">Открыть приглашение</button>' +
+            '</div>' +
+            '<p id="entry-error" class="fine" style="color:#B91C1C;margin-top:8px;"></p>' +
+          '</details>' +
+        '</section>'
+      );
+    }
+
+    function renderOption(attr, val, html, selected) {
+      return (
+        '<button type="button" class="choice-option ' + (selected ? 'is-selected' : '') + '" ' + attr + '="' + val + '" aria-pressed="' + selected + '">' +
+          '<span class="radio-ring" aria-hidden="true"></span>' +
+          '<span>' + html + '</span>' +
+        '</button>'
+      );
+    }
+
+    function renderContext() {
+      if (state.stage === 'role') {
+        const list = ROLES.map(r => renderOption(
+          'data-role',
+          r.id,
+          '<strong style="display:block;margin-bottom:3px;">' + r.title + '</strong><span class="fine">' + r.desc + '</span>',
+          state.role === r.id
+        )).join('');
+
+        return (
+          '<section class="narrow glass-strong" style="padding:clamp(22px,4vw,34px);">' +
+            '<div class="eyebrow">Глава 1 · Шаг 1 из 2</div>' +
+            '<h1>За что вы чаще всего отвечаете?</h1>' +
+            '<p class="lead">Под эту роль подстроятся рабочие ситуации. Если подходят два варианта, выберите тот, где чаще приходится договариваться о сроках.</p>' +
+            '<div style="display:grid;gap:10px;margin-top:18px;">' + list + '</div>' +
+            '<div class="actions-row is-apart">' +
+              '<button type="button" class="link-btn" data-action="home">На главную</button>' +
+              '<button type="button" class="btn-primary" data-action="role-next" ' + (state.role ? '' : 'disabled') + '>Дальше</button>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      const a = ANCHORS[state.anchorIdx];
+      const val = state.anchors[a.id];
+      const choices = a.choices.map((txt, idx) => renderOption('data-anchor', idx + 1, txt, val === idx + 1)).join('');
+
+      return (
+        '<section class="narrow glass-strong" style="padding:clamp(22px,4vw,34px);">' +
+          '<div class="eyebrow">Глава 1 · Шаг 2 из 2 · Вопрос ' + (state.anchorIdx + 1) + ' из 3</div>' +
+          '<h2 style="font-size:clamp(20px,3vw,26px);">' + a.prompt + '</h2>' +
+          '<p class="fine">Это нужно, чтобы не принять принятую в вашей компании прямоту за личную резкость.</p>' +
+          '<div style="display:grid;gap:10px;margin-top:16px;">' + choices + '</div>' +
+          '<div class="actions-row is-apart">' +
+            '<button type="button" class="btn-secondary" data-action="anchor-prev">Назад</button>' +
+            '<button type="button" class="btn-primary" data-action="anchor-next" ' + (val ? '' : 'disabled') + '>' +
+              (state.anchorIdx === 2 ? 'Перейти к выбору из пар' : 'Дальше') +
+            '</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderPairs() {
+      const p = PAIRS[state.pairIdx];
+      const v = state.answers[p.id];
+
+      const leftCls = v === 1 ? 'is-strong' : v === 2 ? 'is-lean' : v >= 4 ? 'is-dim' : '';
+      const rightCls = v === 5 ? 'is-strong' : v === 4 ? 'is-lean' : (v && v <= 2) ? 'is-dim' : '';
+
+      const posMap = { 1: 10, 2: 30, 3: 50, 4: 70, 5: 90 };
+      let dotStyle = 'left:50%;';
+      let dotCls = 'balance-dot';
+      let beamStyle = 'opacity:0;';
+
+      if (v) {
+        const pct = posMap[v];
+        dotStyle = 'left:' + pct + '%;';
+        if (v === 3) {
+          dotCls = 'balance-dot is-mid';
+        } else {
+          dotCls = 'balance-dot is-active';
+          beamStyle = v < 3
+            ? 'opacity:1;left:' + pct + '%;width:' + (50 - pct) + '%;'
+            : 'opacity:1;left:50%;width:' + (pct - 50) + '%;';
+        }
+      }
+
+      const pills = SCALE.map((lbl, i) => {
+        const stop = i + 1;
+        const cls = v === stop ? (stop === 3 ? 'is-active-mid' : 'is-active') : '';
+        return '<button type="button" class="pair-pill-btn ' + cls + '" data-pair="' + stop + '" aria-pressed="' + (v === stop) + '">' + lbl + '</button>';
+      }).join('');
+
+      return (
+        '<section class="narrow">' +
+          '<div style="margin-bottom:18px;">' +
+            '<div class="eyebrow">Глава 2 · Пара ' + (state.pairIdx + 1) + ' из 12</div>' +
+            '<h2 style="font-size:clamp(21px,3vw,28px);">' + p.prompt + '</h2>' +
+            '<p class="fine">Вспомните, как вы чаще поступаете в спокойном рабочем ритме.</p>' +
+          '</div>' +
+
+          '<div class="grid-2" style="margin-bottom:16px;">' +
+            '<button type="button" class="glass pair-card ' + leftCls + '" data-pair-card="1">' +
+              '<span class="pair-badge">А</span>' +
+              '<span style="font-size:15px;line-height:1.5;color:var(--ink);">' + p.a + '</span>' +
+            '</button>' +
+            '<button type="button" class="glass pair-card ' + rightCls + '" data-pair-card="5">' +
+              '<span class="pair-badge">Б</span>' +
+              '<span style="font-size:15px;line-height:1.5;color:var(--ink);">' + p.b + '</span>' +
+            '</button>' +
+          '</div>' +
+
+          '<div class="glass-strong" style="padding:20px;">' +
+            '<div class="balance-meter" aria-hidden="true">' +
+              '<div class="balance-beam" style="' + beamStyle + '"></div>' +
+              '<div class="' + dotCls + '" style="' + dotStyle + '"></div>' +
+            '</div>' +
+            '<div class="pair-pills-grid">' + pills + '</div>' +
+            '<div class="actions-row is-apart">' +
+              '<button type="button" class="btn-secondary" data-action="pair-prev">Назад</button>' +
+              '<button type="button" class="btn-primary" data-action="pair-next" ' + (v ? '' : 'disabled') + '>' +
+                (state.pairIdx === 11 ? 'Перейти к 6 ситуациям' : 'Дальше') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderScenes() {
+      const sc = SCENES[state.sceneIdx];
+      const ch = state.choices[sc.id] || {};
+      const isFirst = state.phase === 'act2';
+      const chosen = sc.act2[ch.first];
+      const options = isFirst ? sc.act2 : sc.act3;
+
+      const optionsHtml = options.map((opt, idx) => renderOption(
+        'data-move',
+        idx,
+        opt.text,
+        (isFirst ? ch.first : ch.last) === idx
+      )).join('');
+
+      const topBlock = isFirst
+        ? '<div class="glass-strong" style="padding:22px 24px;">' +
+            '<p style="font-size:15.5px;line-height:1.6;color:var(--ink);">' + sc.intro[state.role] + '</p>' +
+          '</div>'
+        : '<details class="glass" style="padding:14px 18px;margin-bottom:12px;">' +
+            '<summary style="font-family:\'Manrope\',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink-2);">Напомнить начало ситуации</summary>' +
+            '<p class="fine" style="margin-top:8px;">' + sc.intro[state.role] + '</p>' +
+          '</details>' +
+          '<div class="glass" style="padding:18px 20px;margin-bottom:12px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<span class="eyebrow" style="margin:0;">Ваш первый шаг</span>' +
+              '<button type="button" class="link-btn" style="padding:0;font-size:12.5px;" data-action="scene-prev">Изменить</button>' +
+            '</div>' +
+            '<p style="margin:6px 0 12px;font-size:14.5px;">' + chosen.text + '</p>' +
+            '<div class="eyebrow" style="margin-bottom:4px;color:var(--ink-3);">Что ответили</div>' +
+            '<p style="font-size:14.5px;color:var(--ink);">' + chosen.bridge + '</p>' +
+          '</div>' +
+          '<div class="glass-strike" style="padding:20px 22px;">' +
+            '<div class="eyebrow is-amber">Повторное давление</div>' +
+            '<p style="font-size:15.5px;line-height:1.58;font-weight:600;color:var(--ink);">' + sc.strike[state.role] + '</p>' +
+          '</div>';
+
+      return (
+        '<section class="narrow">' +
+          '<div style="margin-bottom:16px;">' +
+            '<div class="eyebrow ' + (!isFirst ? 'is-amber' : '') + '">Глава 3 · Ситуация ' + (state.sceneIdx + 1) + ' из 6</div>' +
+            '<h2 style="font-size:clamp(22px,3vw,28px);">' + sc.title + '</h2>' +
+          '</div>' +
+          topBlock +
+          '<h3 style="margin:20px 0 12px;font-size:17px;">' + (isFirst ? 'Что вы сделаете сначала?' : 'Как поступите теперь?') + '</h3>' +
+          '<div style="display:grid;gap:10px;">' + optionsHtml + '</div>' +
+          '<div class="actions-row is-apart">' +
+            '<button type="button" class="btn-secondary" data-action="scene-prev">Назад</button>' +
+            (isFirst
+              ? '<span class="fine">Нажмите на вариант, чтобы увидеть продолжение</span>'
+              : '<button type="button" class="btn-primary" data-action="scene-next" ' + (isInt(ch.last, 0, 4) ? '' : 'disabled') + '>' +
+                  (state.sceneIdx === 5 ? 'Открыть мой разбор' : 'Дальше') +
+                '</button>') +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderOpenNote() {
+      const id = noteId(state.sceneIdx);
+      const q = NOTES[id];
+      const val = state.notes[id] || '';
+      const valid = val.trim().length >= 5;
+
+      return (
+        '<section class="narrow glass-strong" style="padding:clamp(22px,4vw,34px);">' +
+          '<div class="eyebrow">Короткая заметка · ' + (id === 'D1' ? '1' : '2') + ' из 2</div>' +
+          '<h2 style="font-size:clamp(20px,3vw,26px);">' + q.question + '</h2>' +
+          '<p class="fine">' + q.hint + '</p>' +
+          '<label class="field-label" for="note-input">' + q.title + '</label>' +
+          '<textarea id="note-input" rows="3" placeholder="' + q.placeholder + '">' + esc(val) + '</textarea>' +
+          '<p class="fine" style="margin-top:6px;">Минимум пара слов (от 5 символов), чтобы мы добавили вашу мысль в отчёт.</p>' +
+          '<div class="actions-row is-apart">' +
+            '<button type="button" class="btn-secondary" data-action="note-prev">Назад</button>' +
+            '<button type="button" id="note-next-btn" class="btn-primary" data-action="note-next" ' + (valid ? '' : 'disabled') + '>Продолжить</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderReport() {
+      const p = buildProfile(state);
+      if (!p) return '';
+      const m = MODES[p.mode];
+
+      const levelLabels = {
+        STEADY: ['Устойчивость в аврале', 'Сохраняете обзор даже на втором витке давления и не смешиваете критику задачи с личной атакой.'],
+        SECOND_CIRCLE: ['Срыв на втором круге', 'Первый удар вы держите ровно, но когда давление повторяется, включается привычный защитный автопилот.'],
+        FAST_OVERHEAT: ['Быстрый переход в защиту', 'Когда ставки и темп резко растут, защитная реакция включается раньше, чем успевают сработать спокойные договорённости.']
+      };
+
+      const lensLabels = {
+        MAT: ['Устойчивая оптика', 'Отделяете факты от догадок о мотивах коллеги и не скатываетесь в ярлыки.'],
+        TEL: ['Опора на быстрое действие', 'В пике напряжения слова и обещания перестают успокаивать — помогает только конкретный шаг руками прямо сейчас.'],
+        PE: ['Мгновенная версия намерений', 'Под давлением первая догадка («меня подставляют» или «тянут время») сразу ощущается как единственный факт.'],
+        PM: ['Уход в разбор и дистанцию', 'Вместо быстрого прояснения напряжение уходит в отстранённый анализ или формальные письма.']
+      };
+
+      const trustLabels = {
+        TR: ['Рабочая проверка фактов', 'Проверяете ключевые допущения, но не отметаете чужие аргументы как атаку.'],
+        MIS: ['Повышенная настороженность', 'В цейтноте обычные паузы и уточнения коллег начинают звучать как скрытый риск или уход от ответственности.'],
+        CRED: ['Опора на уверенный тон', 'При нехватке времени есть риск положиться на уверенный вывод эксперта или ИИ, пропустив собственный сигнал тревоги.']
+      };
+
+      const scales = [
+        { k: 'Когда выбивает', v: levelLabels[p.level][0], d: levelLabels[p.level][1] },
+        { k: 'Что происходит в голове', v: lensLabels[p.lens][0], d: lensLabels[p.lens][1] },
+        { k: 'Как слышите других', v: trustLabels[p.trust][0], d: trustLabels[p.trust][1] },
+        { k: 'Что видит собеседник', v: m.title, d: m.shiftDesc }
+      ];
+
+      const scalesHtml = scales.map((item, idx) => {
+        const isOpen = state.openScaleIdx === idx;
+        return (
+          '<div class="glass scale-tile" data-scale-idx="' + idx + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+              '<div>' +
+                '<div class="fine" style="font-size:12px;margin-bottom:2px;">' + item.k + '</div>' +
+                '<strong style="font-family:\'Manrope\',sans-serif;font-size:16px;">' + item.v + '</strong>' +
+              '</div>' +
+              '<span style="font-size:12px;color:var(--cobalt-dark);font-weight:700;">' + (isOpen ? 'Свернуть' : 'Подробнее') + '</span>' +
+            '</div>' +
+            (isOpen ? '<p class="fine" style="margin-top:10px;color:var(--ink-2);">' + item.d + '</p>' : '') +
+          '</div>'
+        );
+      }).join('');
+
+      const ex = p.example;
+      const decl = declared(state, ex.sc.pairIdx);
+
+      const profileTab =
+        '<div class="grid-report">' +
+          renderShiftMap(p) +
+          '<div style="display:grid;gap:12px;">' + scalesHtml + '</div>' +
+        '</div>' +
+
+        /* Блок: Где ваш главный сдвиг (сравнение 12 спокойных пар с 6 сценами) */
+        '<div class="glass-strong" style="padding:24px;margin-top:18px;">' +
+          '<div class="eyebrow">Сравнение спокойного выбора и аврала</div>' +
+          '<h2>Где ваш главный сдвиг</h2>' +
+          '<p style="font-size:16.5px;font-weight:700;color:var(--ink);">' + p.headline + '</p>' +
+          '<p class="fine" style="color:var(--ink-2);">' + p.gapSummary + '</p>' +
+          '<div class="grid-2" style="margin-top:14px;">' +
+            '<div class="glass" style="padding:16px;background:rgba(248,250,252,0.85);">' +
+              '<div class="eyebrow" style="margin-bottom:4px;">Как вы отвечали в спокойных парах</div>' +
+              '<p class="fine" style="margin-bottom:6px;">' + decl.prompt + '</p>' +
+              '<div class="blockquote-soft">' + esc(decl.answer) + '</div>' +
+            '</div>' +
+            '<div class="glass" style="padding:16px;background:rgba(255,250,245,0.9);">' +
+              '<div class="eyebrow is-amber" style="margin-bottom:4px;">Что выбрали в ситуации «' + ex.sc.title + '»</div>' +
+              '<p class="fine"><strong>Сначала:</strong> ' + ex.first.text + '</p>' +
+              '<p class="fine" style="margin-top:6px;"><strong>После второго удара:</strong> ' + ex.last.text + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* Сила / Цена / Шаг на 10 секунд */
+        '<div class="grid-2" style="margin-top:18px;">' +
+          '<div class="glass" style="padding:20px;">' +
+            '<div class="eyebrow">В чём ваша сила</div>' +
+            '<p style="font-size:14.5px;">' + m.strength + '</p>' +
+          '</div>' +
+          '<div class="glass" style="padding:20px;">' +
+            '<div class="eyebrow is-amber">Скрытая цена</div>' +
+            '<p style="font-size:14.5px;">' + m.cost + '</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="glass-strong" style="padding:22px 24px;margin-top:18px;border-left:4px solid var(--cobalt);">' +
+          '<div class="eyebrow">Шаг на 10 секунд в пике напряжения</div>' +
+          '<p style="font-size:15px;font-weight:600;color:var(--ink);">' + m.step10 + '</p>' +
+          '<div class="blockquote-amber">Рабочая фраза: ' + m.phrase + '</div>' +
+        '</div>' +
+
+        /* Личные заметки и детали */
+        '<div class="glass" style="padding:20px 24px;margin-top:18px;">' +
+          '<h3>Ваши заметки по ходу теста</h3>' +
+          Object.entries(NOTES).map(([id, q]) =>
+            '<div class="inset-block">' +
+              '<strong style="font-size:14px;">' + q.title + '</strong>' +
+              '<p class="fine" style="margin-top:4px;white-space:pre-wrap;">' + esc(state.notes[id]) + '</p>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+
+        '<details class="glass" style="padding:16px 20px;margin-top:14px;">' +
+          '<summary style="font-family:\'Manrope\',sans-serif;font-weight:700;font-size:14px;">Посмотреть все 6 ситуаций и 12 пар</summary>' +
+          p.scenes.map(x =>
+            '<div class="inset-block">' +
+              '<strong>' + x.sc.title + '</strong>' +
+              '<p class="fine">Сначала: ' + x.first.text + '</p>' +
+              '<p class="fine">После второго удара: ' + x.last.text + '</p>' +
+            '</div>'
+          ).join('') +
+        '</details>';
+
+      const myLink = !state.isDemo ? buildLink('invite', { v: 2, ...participant(p) }) : '';
+      const exampleBtns = EXAMPLES.map((e, i) =>
+        '<button type="button" class="btn-secondary" style="width:100%;text-align:left;justify-content:flex-start;margin-bottom:8px;" data-example="' + i + '">' +
+          '<strong>' + e.name + '</strong> · <span class="fine">' + e.role + ' (' + MODES[e.mode].title.toLowerCase() + ')</span>' +
+        '</button>'
+      ).join('');
+
+      const pairAndMemoTab =
+        '<div class="grid-report">' +
+          '<article class="glass-strong" style="padding:24px;">' +
+            '<div class="eyebrow">Памятка от первого лица</div>' +
+            '<h2>Как со мной работать, когда сроки горят</h2>' +
+            '<div class="inset-block">' +
+              '<h3>Что помогает мне быстрее принять решение</h3>' +
+              '<p class="fine">' + (state.answers.B10 < 3
+                ? 'Покажите, кто уже проверил расчёт и был ли похожий кейс на практике.'
+                : 'Покажите ключевые исходные цифры и от чего сильнее всего зависит вывод.') + '</p>' +
+            '</div>' +
+            '<div class="inset-block">' +
+              '<h3>Как я читаю короткое «Ок» в чате</h3>' +
+              '<p class="fine">' + (state.answers.B12 < 3
+                ? 'Могу подумать, что вас что-то смутило. Пара слов о том, с чем именно вы согласны, сильно поможет.'
+                : 'Обычно думаю, что вы просто на бегу. Если есть возражение — напишите прямо, я не обижусь.') + '</p>' +
+            '</div>' +
+            '<div class="inset-block">' +
+              '<h3>Как лучше предупреждать меня о риске</h3>' +
+              '<p class="fine">' + m.memoRisk + '</p>' +
+            '</div>' +
+            '<div class="actions-row no-print">' +
+              '<button type="button" class="btn-primary" data-action="copy-memo">Скопировать памятку</button>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="glass-strong" style="padding:24px;" id="compare-box">' +
+            '<div class="eyebrow">Сверка в паре без сервера</div>' +
+            '<h2>Сравнить с коллегой</h2>' +
+            '<p class="fine">Ваш итоговый профиль зашит прямо в ссылку-ключ — личные заметки и отдельные ответы в неё не попадают.</p>' +
+            (state.isDemo
+              ? '<div style="margin:14px 0;">' +
+                  '<p class="fine" style="margin-bottom:10px;">Сейчас открыт демо-отчёт. Чтобы свериться с реальным коллегой, пройдите тест за 5 минут или посмотрите примеры ниже:</p>' +
+                  '<button type="button" class="btn-primary" data-action="start">Пройти свой тест</button>' +
+                '</div>'
+              : '<div class="inset-block">' +
+                  '<h3>Шаг 1. Отправьте свою ссылку-ключ коллеге</h3>' +
+                  '<p class="fine" style="margin-bottom:10px;">' + m.inviteQ + '</p>' +
+                  '<button type="button" class="btn-primary" data-action="copy-invite">Скопировать мою ссылку-ключ</button>' +
+                '</div>' +
+                '<div class="inset-block">' +
+                  '<h3>Шаг 2. Вставьте ответную ссылку коллеги</h3>' +
+                  '<textarea id="partner-link-input" rows="2" placeholder="Вставьте сюда ссылку от коллеги (#pair=...)"></textarea>' +
+                  '<div class="actions-row" style="margin-top:10px;">' +
+                    '<button type="button" class="btn-secondary" data-action="compare-now">Открыть общий разбор</button>' +
+                  '</div>' +
+                  '<p id="compare-error" class="fine" style="color:#B91C1C;margin-top:6px;"></p>' +
+                '</div>') +
+            '<div class="inset-block">' +
+              '<h3>Посмотреть на готовом примере</h3>' +
+              exampleBtns +
+            '</div>' +
+          '</article>' +
+        '</div>';
+
+      return (
+        '<section>' +
+          (state.isDemo ? '<div class="glass" style="padding:14px 18px;margin-bottom:16px;border-left:4px solid #2563EB;"><strong>Пример отчёта.</strong> Имя и ответы здесь вымышленные — чтобы посмотреть результат до прохождения.</div>' : '') +
+          '<div class="glass-strong" style="padding:clamp(22px,4vw,32px);margin-bottom:16px;">' +
+            '<div class="eyebrow">' + (p.name ? esc(p.name) + ' · ' : '') + 'Личный разбор</div>' +
+            '<h1>' + (p.mode === 'MIX' ? 'В аврале вы гибко меняете тактику под ситуацию' : 'Под давлением ваш основной режим — ' + m.title.toLowerCase()) + '</h1>' +
+            '<p class="fine" style="color:var(--ink-2);">' + p.envNote + '</p>' +
+            '<div class="actions-row no-print">' +
+              (state.invite && !state.isDemo
+                ? '<button type="button" class="btn-primary" data-action="open-invite">Открыть наш разбор с ' + esc(state.invite.n || 'коллегой') + '</button>'
+                : '<button type="button" class="btn-primary" data-action="goto-compare">Сравнить с коллегой</button>') +
+              '<button type="button" class="btn-secondary" data-action="print">Сохранить в PDF</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="tabs-bar no-print">' +
+            '<button type="button" class="tab-btn" data-tab="profile" aria-pressed="' + (state.tab === 'profile') + '">Мой профиль и карта</button>' +
+            '<button type="button" class="tab-btn" data-tab="pair" aria-pressed="' + (state.tab === 'pair') + '">Памятка и сверка с коллегой</button>' +
+          '</div>' +
+
+          (state.tab === 'profile' ? profileTab : pairAndMemoTab) +
+        '</section>'
+      );
+    }
+
+    function renderDyadic() {
+      const raw = pairView();
+      if (!raw) return '';
+      const s = pairStory(raw);
+      const isExample = !shared && (state.isDemo || state.examplePair);
+      const isClear = state.pairViewMode === 'clear';
+      const lines = isClear ? s.story.clar : s.story.usual;
+
+      const ptsA = sampleContour(MODES[s.a.m].shapeType, 165, 110, 56);
+      const ptsB = sampleContour(MODES[s.b.m].shapeType, 255, 110, 56);
+
+      return (
+        '<section>' +
+          '<div style="margin-bottom:12px;" class="no-print">' +
+            '<button type="button" class="link-btn" data-action="leave-pair">' +
+              (shared ? (returnState ? '← Вернуться к моему отчёту' : '← К началу теста') : '← Назад к личному отчёту') +
+            '</button>' +
+          '</div>' +
+
+          '<div class="glass-strong" style="padding:clamp(22px,4vw,32px);margin-bottom:18px;">' +
+            '<div class="eyebrow is-amber">' + (isExample ? 'Пример сверки · ' : '') + esc(s.a.n) + ' и ' + esc(s.b.n) + '</div>' +
+            '<h1>' + s.story.title + '</h1>' +
+            '<p class="lead">' + s.story.summary + '</p>' +
+
+            '<svg viewBox="0 0 420 215" style="width:100%;max-width:440px;display:block;margin:14px auto 6px;" role="img" aria-label="Схема взаимодействия в паре">' +
+              '<path d="' + smoothPath(ptsA) + '" fill="rgba(194,109,31,0.22)" stroke="#C26D1F" stroke-width="2"/>' +
+              '<path d="' + smoothPath(ptsB) + '" fill="rgba(37,99,235,0.20)" stroke="#2563EB" stroke-width="2"/>' +
+              '<circle cx="210" cy="110" r="14" fill="rgba(255,255,255,0.85)" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+              '<text x="135" y="198" text-anchor="middle" fill="#9A4D12" font-size="11" font-weight="700" font-family="Manrope,sans-serif">' + esc(s.a.n) + '</text>' +
+              '<text x="285" y="198" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="700" font-family="Manrope,sans-serif">' + esc(s.b.n) + '</text>' +
+            '</svg>' +
+
+            '<div class="actions-row no-print">' +
+              (!isExample ? '<button type="button" class="btn-primary" data-action="copy-together">Скопировать ссылку на этот разбор</button>' : '') +
+              '<button type="button" class="btn-secondary" data-action="print">Сохранить в PDF</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid-report">' +
+            '<article class="glass" style="padding:22px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">' +
+                '<h3 style="margin:0;">Как звучит переписка</h3>' +
+                '<div class="state-toggle no-print">' +
+                  '<button type="button" class="state-toggle-btn ' + (!isClear ? 'is-amber' : '') + '" data-pair-view="usual">В аврале</button>' +
+                  '<button type="button" class="state-toggle-btn ' + (isClear ? 'is-cobalt' : '') + '" data-pair-view="clear">Если уточнить</button>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;gap:8px;padding:12px;background:rgba(237,243,250,0.7);border-radius:16px;">' +
+                '<span class="fine" style="font-size:11.5px;">' + esc(s.a.n) + '</span>' +
+                '<div class="bubble">' + esc(lines[0]) + '</div>' +
+                '<span class="fine" style="font-size:11.5px;text-align:right;">' + esc(s.b.n) + '</span>' +
+                '<div class="bubble reply">' + esc(lines[1]) + '</div>' +
+              '</div>' +
+            '</article>' +
+
+            '<article class="glass-strong" style="padding:22px;">' +
+              '<h3>О чём договориться заранее</h3>' +
+              '<ol style="padding-left:20px;margin:10px 0;">' +
+                s.story.rules.map(r => '<li style="margin-bottom:8px;font-size:14.5px;">' + r + '</li>').join('') +
+              '</ol>' +
+              '<div class="actions-row no-print">' +
+                '<button type="button" class="btn-primary" data-action="copy-rules">Скопировать договорённости</button>' +
+              '</div>' +
+            '</article>' +
+          '</div>' +
+
+          (s.story.misreadA
+            ? '<div class="grid-2" style="margin-top:16px;">' +
+                '<div class="glass" style="padding:18px;">' +
+                  '<div class="eyebrow is-amber">' + s.story.misreadA[0] + ' (' + esc(s.a.n) + ')</div>' +
+                  '<p style="font-size:14px;">' + s.story.misreadA[1] + '</p>' +
+                  '<div class="eyebrow" style="margin-top:10px;">' + s.story.misreadA[2] + '</div>' +
+                  '<p class="fine">' + s.story.misreadA[3] + '</p>' +
+                '</div>' +
+                '<div class="glass" style="padding:18px;">' +
+                  '<div class="eyebrow is-amber">' + s.story.misreadB[0] + ' (' + esc(s.b.n) + ')</div>' +
+                  '<p style="font-size:14px;">' + s.story.misreadB[1] + '</p>' +
+                  '<div class="eyebrow" style="margin-top:10px;">' + s.story.misreadB[2] + '</div>' +
+                  '<p class="fine">' + s.story.misreadB[3] + '</p>' +
+                '</div>' +
+              '</div>'
+            : '') +
+        '</section>'
+      );
+    }
+
+    function render(scroll) {
+      renderNav();
+      const pressure = state.screen === 'dyadic' || (state.screen === 'scenes' && state.phase === 'act3') || (state.screen === 'report' && state.mapState === 'pressure');
+      document.body.classList.toggle('is-pressure', pressure);
+
+      const map = {
+        welcome: renderWelcome,
+        context: renderContext,
+        pairs: renderPairs,
+        scenes: renderScenes,
+        open: renderOpenNote,
+        report: renderReport,
+        dyadic: renderDyadic
+      };
+      document.getElementById('app').innerHTML = map[state.screen]();
+      save();
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-show'), 3000);
+    }
+
+    async function copyText(text, successMsg) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      toast(ok ? successMsg : 'Не удалось скопировать автоматически — выделите текст вручную');
+    }
+
+    function buildPrintReport() {
+      const box = document.getElementById('print-report');
+      if (state.screen === 'dyadic') {
+        const s = pairStory(pairView());
+        box.innerHTML =
+          '<h1>' + s.story.title + '</h1>' +
+          '<p><strong>Участники:</strong> ' + esc(s.a.n) + ' и ' + esc(s.b.n) + '</p>' +
+          '<p>' + s.story.summary + '</p>' +
+          '<h2>Три договорённости</h2><ol>' + s.story.rules.map(r => '<li>' + r + '</li>').join('') + '</ol>';
+      } else if (state.screen === 'report') {
+        const p = buildProfile(state);
+        const m = MODES[p.mode];
+        box.innerHTML =
+          '<h1>Стресс-переключатель · Личный разбор' + (p.name ? ' (' + esc(p.name) + ')' : '') + '</h1>' +
+          '<h2>' + p.headline + '</h2>' +
+          '<p>' + p.gapSummary + '</p>' +
+          '<h3>В чём ваша сила</h3><p>' + m.strength + '</p>' +
+          '<h3>Скрытая цена</h3><p>' + m.cost + '</p>' +
+          '<h3>Шаг на 10 секунд</h3><p>' + m.step10 + '</p>' +
+          '<p><strong>Рабочая фраза:</strong> ' + m.phrase + '</p>' +
+          '<h2>Ваши заметки</h2>' +
+          Object.entries(NOTES).map(([id, q]) => '<p><strong>' + q.title + ':</strong> ' + esc(state.notes[id]) + '</p>').join('');
+      }
+    }
+
+    function acceptIncoming(incoming, canCompare) {
+      if (incoming.both) {
+        returnState = state.started && !state.isDemo ? clone(state) : readSession();
+        shared = incoming.both;
+        state = fresh();
+        state.screen = 'dyadic';
+        trackGoal('dyadic_opened', { source: 'together_link' });
+        return;
+      }
+      const person = incoming.person;
+      shared = null;
+      returnState = null;
+      decodedError = false;
+      if (canCompare && complete(state) && !state.isDemo) {
+        state.invite = person;
+        state.partner = person;
+        state.examplePair = false;
+        state.screen = 'dyadic';
+        trackGoal('dyadic_opened', { source: 'compare' });
+        return;
+      }
+      const saved = readSession();
+      if (saved && JSON.stringify(saved.invite) === JSON.stringify(person)) {
+        state = saved;
+        return;
+      }
+      state = fresh();
+      state.invite = person;
+    }
+
+    function startTest() {
+      const name = state.isDemo ? '' : state.name;
+      const inv = state.invite;
+      state = fresh();
+      state.name = name;
+      state.invite = inv;
+      state.started = true;
+      state.screen = 'context';
+      trackGoal('start_test');
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      const d = btn.dataset;
+
+      if (d.action) {
+        switch (d.action) {
+          case 'home': {
+            const inv = !shared ? state.invite : null;
+            if (shared) try { history.replaceState(null, '', location.href.split('#')[0]); } catch (_) {}
+            shared = null;
+            returnState = null;
+            state = fresh();
+            state.invite = inv;
+            decodedError = false;
+            render(true);
+            return;
+          }
+          case 'start':
+            startTest();
+            render(true);
+            return;
+          case 'resume': {
+            const draft = readSession();
+            if (!draft) return;
+            const inv = state.invite;
+            state = draft;
+            if (inv) {
+              state.invite = inv;
+              if (complete(state)) {
+                state.partner = inv;
+                state.screen = 'dyadic';
+              }
+            }
+            render(true);
+            return;
+          }
+          case 'demo': {
+            const inv = state.invite;
+            state = demoState();
+            state.invite = inv;
+            trackGoal('demo_opened');
+            render(true);
+            return;
+          }
+          case 'role-next':
+            if (!state.role) return;
+            state.stage = 'anchors';
+            state.anchorIdx = 0;
+            trackGoal('role_selected', { role: state.role });
+            render(true);
+            return;
+          case 'anchor-prev':
+            if (state.anchorIdx > 0) state.anchorIdx--;
+            else state.stage = 'role';
+            render(true);
+            return;
+          case 'anchor-next':
+            if (!state.anchors[ANCHORS[state.anchorIdx].id]) return;
+            if (state.anchorIdx < 2) state.anchorIdx++;
+            else {
+              trackGoal('anchors_completed');
+              state.screen = 'pairs';
+              state.pairIdx = 0;
+            }
+            render(true);
+            return;
+          case 'pair-prev':
+            if (state.pairIdx > 0) state.pairIdx--;
+            else {
+              state.screen = 'context';
+              state.stage = 'anchors';
+              state.anchorIdx = 2;
+            }
+            render(true);
+            return;
+          case 'pair-next':
+            if (!state.answers[PAIRS[state.pairIdx].id]) return;
+            if (state.pairIdx < 11) state.pairIdx++;
+            else {
+              trackGoal('pairs_completed');
+              state.screen = 'scenes';
+              state.sceneIdx = 0;
+              state.phase = 'act2';
+            }
+            render(true);
+            return;
+          case 'scene-prev':
+            if (state.phase === 'act3') {
+              state.phase = 'act2';
+            } else if (state.sceneIdx > 0) {
+              state.sceneIdx--;
+              if (noteId(state.sceneIdx)) state.screen = 'open';
+              else state.phase = 'act3';
+            } else {
+              state.screen = 'pairs';
+              state.pairIdx = 11;
+            }
+            render(true);
+            return;
+          case 'scene-next': {
+            const sc = SCENES[state.sceneIdx];
+            const ch = state.choices[sc.id];
+            if (!ch || !isInt(ch.last, 0, 4)) return;
+            trackGoal('scene_completed', { scene: sc.id });
+            if (noteId(state.sceneIdx)) {
+              state.screen = 'open';
+            } else if (state.sceneIdx < 5) {
+              state.sceneIdx++;
+              state.phase = 'act2';
+            } else {
+              if (!complete(state)) return;
+              const p = buildProfile(state);
+              trackGoal('report_opened', { mode: p ? p.mode : 'MIX' });
+              state.screen = 'report';
+              state.tab = 'profile';
+              if (state.invite) {
+                state.partner = state.invite;
+                state.screen = 'dyadic';
+              }
+            }
+            render(true);
+            return;
+          }
+          case 'note-prev':
+            state.screen = 'scenes';
+            state.phase = 'act3';
+            render(true);
+            return;
+          case 'note-next': {
+            const id = noteId(state.sceneIdx);
+            if (!id || state.notes[id].trim().length < 5) return;
+            trackGoal('note_completed', { note: id });
+            state.sceneIdx++;
+            state.screen = 'scenes';
+            state.phase = 'act2';
+            render(true);
+            return;
+          }
+          case 'read-code': {
+            const inp = document.getElementById('share-input');
+            const data = inp && readShare(inp.value);
+            if (!data) {
+              const err = document.getElementById('entry-error');
+              if (err) err.textContent = 'Не удалось прочитать приглашение. Скопируйте ссылку или сообщение целиком.';
+              return;
+            }
+            acceptIncoming(data, state.screen === 'report');
+            render(true);
+            return;
+          }
+          case 'goto-compare':
+            state.tab = 'pair';
+            render(false);
+            const box = document.getElementById('compare-box');
+            if (box) box.scrollIntoView({ behavior: 'smooth' });
+            return;
+          case 'open-invite':
+            if (state.invite && complete(state) && !state.isDemo) {
+              state.partner = state.invite;
+              state.examplePair = false;
+              state.screen = 'dyadic';
+              render(true);
+            }
+            return;
+          case 'copy-invite': {
+            const p = buildProfile(state);
+            if (!p) return;
+            const link = buildLink('invite', { v: 2, ...participant(p) });
+            const msg = MODES[p.mode].inviteQ + ' Мой результат готов — пройдёшь тоже? Сравним, как мы понимаем друг друга в аврале:\n\n' + link;
+            trackGoal('invite_copied');
+            copyText(msg, 'Приглашение со ссылкой скопировано');
+            return;
+          }
+          case 'compare-now': {
+            const inp = document.getElementById('partner-link-input');
+            const data = inp && readShare(inp.value);
+            if (!data || !data.person) {
+              const err = document.getElementById('compare-error');
+              if (err) err.textContent = 'Вставьте ответную ссылку коллеги (она содержит #pair=...).';
+              return;
+            }
+            state.partner = data.person;
+            state.examplePair = false;
+            state.screen = 'dyadic';
+            trackGoal('dyadic_opened', { source: 'manual_link' });
+            render(true);
+            return;
+          }
+          case 'copy-memo': {
+            const p = buildProfile(state);
+            const m = MODES[p.mode];
+            const txt = [
+              'Как со мной работать, когда сроки горят',
+              '1. Что помогает быстрее принять решение: ' + (state.answers.B10 < 3 ? 'кто уже проверил расчёт и был ли похожий кейс.' : 'ключевые цифры и от чего зависит вывод.'),
+              '2. Как я читаю короткое «Ок»: ' + (state.answers.B12 < 3 ? 'могу подумать, что вас что-то смутило — пара слов о согласии поможет.' : 'думаю, что вы просто на бегу — если есть возражение, скажите прямо.'),
+              '3. Как предупредить меня о риске: ' + m.memoRisk
+            ].join('\n\n');
+            trackGoal('memo_copied');
+            copyText(txt, 'Памятка скопирована');
+            return;
+          }
+          case 'copy-together': {
+            const pv = pairView();
+            if (!pv) return;
+            const link = buildLink('together', { v: 2, a: pv.a, b: pv.b });
+            copyText('Вот наш общий разбор по «Стресс-переключателю»:\n\n' + link, 'Ссылка на общий разбор скопирована');
+            return;
+          }
+          case 'copy-rules': {
+            const s = pairStory(pairView());
+            const txt = [s.a.n + ' и ' + s.b.n + ' — три договорённости:', ...s.story.rules.map((r, i) => (i + 1) + '. ' + r)].join('\n');
+            trackGoal('rules_copied');
+            copyText(txt, 'Договорённости скопированы');
+            return;
+          }
+          case 'leave-pair':
+            if (shared) {
+              shared = null;
+              try { history.replaceState(null, '', location.href.split('#')[0]); } catch (_) {}
+              state = returnState || fresh();
+              returnState = null;
+            } else {
+              state.screen = 'report';
+            }
+            render(true);
+            return;
+          case 'print':
+            trackGoal('pdf_downloaded');
+            buildPrintReport();
+            window.print();
+            return;
+        }
+      }
+
+      if (d.role && state.screen === 'context') {
+        state.role = d.role;
+        render(false);
+        return;
+      }
+      if (d.anchor && state.screen === 'context') {
+        state.anchors[ANCHORS[state.anchorIdx].id] = Number(d.anchor);
+        render(false);
+        return;
+      }
+      if ((d.pair || d.pairCard) && state.screen === 'pairs') {
+        const id = PAIRS[state.pairIdx].id;
+        if (d.pair) state.answers[id] = Number(d.pair);
+        else {
+          const isA = d.pairCard === '1';
+          const cur = state.answers[id];
+          state.answers[id] = isA ? (cur === 2 ? 1 : 2) : (cur === 4 ? 5 : 4);
+        }
+        render(false);
+        return;
+      }
+      if (d.move !== undefined && state.screen === 'scenes') {
+        const sc = SCENES[state.sceneIdx];
+        const ch = state.choices[sc.id] || (state.choices[sc.id] = {});
+        const n = Number(d.move);
+        if (state.phase === 'act2') {
+          if (ch.first !== n) delete ch.last;
+          ch.first = n;
+          state.phase = 'act3';
+          render(true);
+        } else {
+          ch.last = n;
+          render(false);
+        }
+        return;
+      }
+      if (d.tab && state.screen === 'report') {
+        state.tab = d.tab;
+        render(false);
+        return;
+      }
+      if (d.mapState && state.screen === 'report') {
+        state.mapState = d.mapState;
+        render(false);
+        return;
+      }
+      if (d.scaleIdx !== undefined && state.screen === 'report') {
+        const idx = Number(d.scaleIdx);
+        state.openScaleIdx = state.openScaleIdx === idx ? -1 : idx;
+        render(false);
+        return;
+      }
+      if (d.example !== undefined && state.screen === 'report') {
+        const ex = EXAMPLES[Number(d.example)];
+        if (ex) {
+          state.partner = participant(ex);
+          state.examplePair = true;
+          state.screen = 'dyadic';
+          render(true);
+        }
+        return;
+      }
+      if (d.pairView && state.screen === 'dyadic') {
+        state.pairViewMode = d.pairView;
+        render(false);
+      }
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'user-name') {
+        state.name = e.target.value.slice(0, 40);
+      }
+      if (e.target.id === 'note-input') {
+        const id = noteId(state.sceneIdx);
+        if (id) {
+          state.notes[id] = e.target.value;
+          const nextBtn = document.getElementById('note-next-btn');
+          if (nextBtn) nextBtn.disabled = e.target.value.trim().length < 5;
+          save();
+        }
+      }
+    });
+
+    window.addEventListener('beforeprint', buildPrintReport);
+
+    function boot() {
+      const raw = location.hash || location.search;
+      const incoming = raw && readShare(raw);
+      if (incoming) acceptIncoming(incoming, false);
+      else if (/^[#?](partner|pair|together)=/.test(raw)) decodedError = true;
+      else state = readSession() || fresh();
+      render(false);
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
