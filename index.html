@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Стресс-переключатель — как с вами работать, когда сроки горят?</title>
+  <meta name="description" content="Двенадцать пар ответов и шесть рабочих ситуаций. Пройдите тест и сравните с коллегой, как вы понимаете друг друга.">
+  <meta property="og:title" content="Как с вами работать, когда сроки горят?">
+  <meta property="og:description" content="Что значит «посмотрю» — уже берусь или только проверю? Пройдите «Стресс-переключатель» вдвоём и сравните.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114784633', 'ym');
+
+    ym(114784633, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <style>
+    :root {
+      --bg-top: #EDF3FA;
+      --bg-bottom: #F8FAFC;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #DBEAFE;
+      --amber: #C26D1F;
+      --amber-soft: #FEF3C7;
+      --amber-line: rgba(194, 109, 31, 0.34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Живой световой фон, реагирующий на состояние (спокойный кобальт / янтарь давления) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb-1, .ambient-orb-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      transition: background 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ambient-orb-1 {
+      width: 560px;
+      height: 560px;
+      top: -160px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+
+    .ambient-orb-2 {
+      width: 520px;
+      height: 520px;
+      top: 18%;
+      right: -120px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+
+    body.is-pressure .ambient-orb-1 {
+      background: radial-gradient(circle, rgba(194, 109, 31, 0.16) 0%, rgba(194, 109, 31, 0) 70%);
+      transform: translate(30px, 20px) scale(1.06);
+    }
+
+    body.is-pressure .ambient-orb-2 {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0) 70%);
+      transform: translate(-24px, -16px) scale(1.05);
+    }
+
+    /* Стеклянные поверхности */
+    .glass {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.08), inset 0 1px 0 #FFFFFF, 0 14px 36px rgba(30, 58, 138, 0.06);
+      border-radius: 22px;
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.09), inset 0 1px 0 #FFFFFF, 0 20px 46px rgba(30, 58, 138, 0.08);
+      border-radius: 24px;
+    }
+
+    .glass-strike {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.56) 0%, rgba(255, 255, 255, 0.90) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--amber-line);
+      border-left: 4px solid var(--amber);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 16px 38px rgba(194, 109, 31, 0.11);
+      border-radius: 18px;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(237, 243, 250, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 0 rgba(30, 58, 138, 0.06);
+    }
+
+    /* Кнопки */
+    .btn-primary {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      border: 1px solid #1D4ED8;
+      border-radius: 14px;
+      min-height: 46px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(37, 99, 235, 0.24);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 26px rgba(37, 99, 235, 0.30);
+    }
+    .btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(30, 58, 138, 0.12);
+      border-radius: 14px;
+      min-height: 44px;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(30, 58, 138, 0.04);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: rgba(37, 99, 235, 0.38);
+      transform: translateY(-1px);
+    }
+
+    /* Опции выбора */
+    .choice-option {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 17px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(30, 58, 138, 0.09), inset 0 1px 0 #FFFFFF, 0 4px 14px rgba(30, 58, 138, 0.04);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .choice-option:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.42), 0 10px 24px rgba(37, 99, 235, 0.09);
+    }
+    .choice-option.is-selected {
+      background: rgba(239, 246, 255, 0.96);
+      box-shadow: 0 0 0 2px var(--cobalt), 0 12px 26px rgba(37, 99, 235, 0.14);
+    }
+
+    .radio-ring {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      margin-top: 2px;
+      border: 2px solid rgba(30, 58, 138, 0.28);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .choice-option.is-selected .radio-ring {
+      border-color: var(--cobalt);
+      background: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+    .radio-ring::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+    .choice-option.is-selected .radio-ring::after { transform: scale(1); }
+
+    /* Карточки пар А / Б */
+    .pair-card {
+      cursor: pointer;
+      padding: 20px;
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+    }
+    @media (max-width: 639px) {
+      .pair-card { min-height: 112px; padding: 16px; }
+    }
+    .pair-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+    }
+    .pair-card.is-strong {
+      background: #FFFFFF;
+      transform: translateY(-4px) scale(1.012);
+      box-shadow: 0 0 0 2px var(--cobalt), 0 18px 36px rgba(37, 99, 235, 0.14);
+      opacity: 1;
+    }
+    .pair-card.is-lean {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.55), 0 12px 26px rgba(37, 99, 235, 0.09);
+      opacity: 1;
+    }
+    .pair-card.is-dim {
+      opacity: 0.54;
+      transform: scale(0.986);
+    }
+
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      background: #EFF6FF;
+      color: var(--cobalt-dark);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      transition: all 0.2s ease;
+    }
+    .pair-card.is-strong .pair-badge,
+    .pair-card.is-lean .pair-badge {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .pair-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .pair-pill-btn {
+      min-height: 46px;
+      padding: 8px 4px;
+      border-radius: 13px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(30, 58, 138, 0.11);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    @media (max-width: 639px) {
+      .pair-pill-btn { font-size: 10.5px; padding: 6px 2px; min-height: 42px; }
+    }
+    .pair-pill-btn:hover { background: #FFFFFF; color: var(--cobalt-dark); transform: translateY(-1px); }
+    .pair-pill-btn.is-active {
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 0 0 2px var(--cobalt-soft), 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+    .pair-pill-btn.is-active-mid {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      color: #F8FAFC;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.26);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast-pill.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .no-print, .top-nav, .ambient-bg { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .glass, .glass-strong {
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+
+    * {box-sizing:border-box}
+    body {margin:0;line-height:1.55}
+    button,input,textarea {font:inherit;color:inherit}
+    button {cursor:pointer}
+    button:disabled {cursor:default}
+    button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible {outline:3px solid #2563eb;outline-offset:3px}
+    [hidden] {display:none!important}
+    p {margin:0 0 .8em}
+    p:last-child {margin-bottom:0}
+    h1,h2,h3 {font-family:Manrope,Inter,system-ui,sans-serif;margin:0 0 .45em;color:#14243a}
+    h1 {font-size:clamp(25px,3.8vw,39px);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+    h2 {font-size:clamp(18px,2.4vw,23px);line-height:1.3}
+    h3 {font-size:16px;line-height:1.4}
+    p,li,.choice-option {font-size:15px}
+    .nav-inner,main {max-width:950px;margin:auto;padding:0 18px}
+    .nav-inner {min-height:59px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    main {position:relative;z-index:10;padding-top:clamp(15px,3.5vw,36px);padding-bottom:60px}
+    .brand,.link-button {background:transparent;border:0;color:#194da9;padding:5px 0;font-weight:700}
+    .brand {display:flex;gap:9px;align-items:center;color:#14243a;font-size:15px}
+    .brand-mark {display:grid;place-items:center;width:27px;height:27px;background:#245cce;color:white;border-radius:8px;font-size:19px}
+    .progress-label,.fine,.field span {font-size:13px;color:#53647a}
+    .nav-inner .progress-label {font-size:12px;text-align:right}
+    .hero,.report-grid,.two {display:grid;gap:16px;align-items:start}
+    .hero {padding:clamp(20px,4vw,38px);gap:clamp(20px,4vw,40px);align-items:center}
+    .eyebrow {color:#2655aa;font-size:11.5px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;margin:0 0 8px}
+    .section-head {margin:0 0 18px}
+    .section-head>p:last-child:not(.eyebrow) {color:#40546c}
+    .hero h1 {font-size:clamp(30px,5vw,46px)}
+    .sample,.notice {background:#ebf3ff;border:1px solid #cfe0fc;border-radius:18px;padding:20px}
+    .notice {margin-bottom:16px;font-size:14px}
+    .bubble {background:white;color:#1a3354;padding:9px 13px;border:1px solid #cfdbeb;border-radius:14px 14px 14px 4px;display:table;max-width:92%;margin:9px 0;font-weight:600;line-height:1.45}
+    .bubble.reply {color:white;background:#2355bb;border-color:#2355bb;border-radius:14px 14px 4px 14px;margin:6px 0 14px auto}
+    .last-line,blockquote {border-left:3px solid #6593ed;padding-left:13px}
+    .actions,.tabs,.view-options {display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+    .actions {margin-top:16px}
+    .actions.apart {justify-content:space-between}
+    .actions.back {margin:0 0 10px}
+    .btn-primary,.btn-secondary {padding:9px 16px;font-size:14px}
+    .link-button {font-size:13px;text-decoration:underline;text-underline-offset:3px}
+    .field {display:block;font-size:14px;font-weight:650;margin:15px 0 6px}
+    .field span {font-weight:400}
+    input[type=text],textarea {box-sizing:border-box;width:100%;border:1px solid #b9c9dd;background:#fff;color:#17273d;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45}
+    #user-name {max-width:285px}
+    textarea {resize:vertical;display:block}
+    .under {margin-top:14px}
+    .entry {margin:15px 0;color:#26476d}
+    summary {cursor:pointer;font-weight:700}
+    .entry>summary {font-size:14px;color:#1b4e9e}
+    .narrow {max-width:685px;margin:0 auto}
+    .narrow h1 {font-size:clamp(24px,3.4vw,31px)}
+    .pane {padding:clamp(18px,3.3vw,29px)}
+    .choices,.stack {display:grid;gap:10px}
+    .choice-option {line-height:1.5}
+    .choice-option .radio-ring {flex:none}
+    .option-desc {display:block;font-size:14px;color:#4b5e74;margin-top:3px}
+    .options {margin-bottom:15px;align-items:stretch}
+    .pair-card {padding:17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:15px}
+    .pair-pills-grid {width:100%}
+    .pair-pill-btn {padding:7px 3px;white-space:normal}
+    .narrow>.pane+.pane,.narrow>.recap+.pane {margin-top:10px}
+    .question {margin:18px 0 10px}
+    .recap {padding:12px 18px}
+    .insight {font-size:19px;font-weight:680;line-height:1.4}
+    .report-hero {margin-bottom:16px;overflow-wrap:anywhere}
+    .report-hero h1 {max-width:26em}
+    blockquote {margin:14px 0;padding-top:2px;padding-bottom:2px;color:#253f62;font-weight:550}
+    .tabs,.view-options {margin:12px 0 16px;gap:5px}
+    .tabs button,.view-options button {font-size:13px;font-weight:650;border:1px solid #c7d7e9;background:rgba(255,255,255,.82);border-radius:11px;padding:8px 12px}
+    .tabs button[aria-pressed=true],.view-options button[aria-pressed=true] {background:#224fb1;color:white;border-color:#224fb1}
+    .chart-head,.chart-row {display:grid;grid-template-columns:minmax(0,1.9fr) repeat(2,minmax(0,.8fr));gap:7px;align-items:center;margin-top:9px}
+    .chart-head:has(>:last-child:nth-child(2)),.chart-row:has(>:last-child:nth-child(2)) {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+    .chart-row,.chart-head {font-size:13px}
+    .chart-head {color:#53647a;font-size:12px}
+    .bar {padding:2px 6px;border-radius:4px;text-align:right;color:#1d4482;background:linear-gradient(to right,#cddfff var(--pct),#f2f6fb var(--pct));font-weight:700;font-variant-numeric:tabular-nums}
+    .bar.late {background:linear-gradient(to right,#fce2bc var(--pct),#fff6e8 var(--pct));color:#744616}
+    .stack,.gap {margin-top:15px}
+    .inset,.example-episode {padding-top:12px;margin:13px 0 0;border-top:1px solid #dbe3ee}
+    .inset p,.example-episode p {margin:.3em 0}
+    .report-grid .pane {min-width:0}
+    .report-grid .pane>h3 {margin-top:15px}
+    .verbatim {white-space:pre-wrap;overflow-wrap:anywhere}
+    .person {display:block;width:100%;background:#f2f6fd;border:0;border-radius:9px;text-align:left;padding:9px 12px;margin:6px 0;color:#203b63;font-size:14px}
+    .names {font-size:17px;font-weight:700;color:#354b65;overflow-wrap:anywhere}
+    .speaker {font-size:12px;color:#4b617c;margin:8px 0 2px}
+    .speaker.right {text-align:right}
+    ol,ul {padding-left:22px}
+    li {margin:7px 0}
+    dialog {color:#14243a;width:min(510px,calc(100vw - 28px));max-height:85vh;overflow:auto;box-sizing:border-box;border:0;border-radius:19px;padding:23px;background:#fff;box-shadow:0 18px 65px #12284944}
+    dialog::backdrop {background:#10203962}
+    .dialog-heading {display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+    .dialog-heading h2 {margin-top:0}
+    #print-report {display:none}
+    @media(min-width:660px){.hero,.report-grid {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}.two {grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:440px){main,.nav-inner {padding-inline:13px}.progress-label {max-width:40vw}.brand {gap:5px;font-size:14px}.pair-pill-btn {font-size:11px;min-width:0}.hero .sample {padding:15px}}
+    @media(prefers-reduced-motion:reduce){*,*::after,*::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media print {body>main,body>header,body>dialog,#toast {display:none!important} #print-report{display:block;color:#111;font:10.5pt/1.4 Arial,sans-serif} #print-report :is(h1,h2,h3){break-after:avoid;margin:12pt 0 4pt} #print-report h1{font-size:20pt} #print-report h2{font-size:14pt}#print-report p,#print-report li {font-size:10.5pt}#print-report .glass{border:0!important;padding:0}#print-report .reply{color:#152640;background:#fafafa}#print-report .inset {break-inside:avoid}@page{size:A4;margin:16mm}}
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"><div class="ambient-orb-1"></div><div class="ambient-orb-2"></div></div>
+  <header id="top-nav" class="top-nav no-print"></header>
+  <main id="app"></main>
+  <section id="print-report"></section>
+  <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+  <dialog id="message-dialog" aria-labelledby="message-title">
+    <div class="dialog-heading"><h2 id="message-title"></h2><button class="link-button" type="button" data-action="close-message">Закрыть</button></div>
+    <p id="message-note" class="fine"></p><label for="message-value" class="field">Сообщение</label>
+    <textarea id="message-value" rows="6" spellcheck="false"></textarea><p id="copy-status" role="status" class="fine"></p>
+    <div class="actions"><button type="button" class="btn-primary" data-action="copy-message">Скопировать сообщение</button><button type="button" id="copy-address" class="btn-secondary" data-action="copy-address">Только ссылка</button></div>
+  </dialog>
+  <noscript>Для прохождения теста включите JavaScript в браузере.</noscript>
+  <script>
+  (function () {
+    'use strict';
+
+    function trackGoal(goalName, params) {
+      try {
+        if (typeof window.ym === 'function') {
+          window.ym(114784633, 'reachGoal', goalName, params || {});
+        }
+      } catch (_) {}
+    }
+
+    const ROLES = [
+      {
+        "id": "R1",
+        "title": "Отвечаю за бизнес или направление",
+        "desc": "Договариваюсь с заказчиками или партнёрами и решаю, что мы можем им обещать."
+      },
+      {
+        "id": "R2",
+        "title": "Отвечаю за работу, в которой участвуют разные команды",
+        "desc": "Мне нужно договориться с людьми, у которых есть свои руководители и свои сроки."
+      },
+      {
+        "id": "R3",
+        "title": "Отвечаю за работу своей команды",
+        "desc": "Распределяю задачи и договариваюсь с другими о том, что мы успеем сделать."
+      }
+    ];
+
+    const ANCHORS = [
+      {
+        "id": "A_DIR",
+        "prompt": "На встрече коллега говорит автору плана: «Эти цифры не сходятся. В таком виде я бы план не утверждал». У вас так говорят при всех?",
+        "choices": [
+          "Почти никогда",
+          "Редко",
+          "Зависит от ситуации",
+          "Часто",
+          "Обычно так и говорим"
+        ],
+        "short": "Прямо критикуют план на общей встрече"
+      },
+      {
+        "id": "A_PWR",
+        "prompt": "Специалист не согласен с директором и пишет об этом в общем чате. Как у вас обычно отреагируют?",
+        "choices": [
+          "Попросят обратиться через руководителя",
+          "Скорее попросят написать лично",
+          "Зависит от участников",
+          "Скорее обсудят в чате",
+          "Обсудят там же, это привычно"
+        ],
+        "short": "Обсуждают возражение директору в общем чате"
+      },
+      {
+        "id": "A_ERR",
+        "prompt": "Из-за ошибки перенесли срок. Как часто на разборе у вас называют человека и конкретный шаг, на котором он ошибся?",
+        "choices": [
+          "Почти никогда",
+          "Редко",
+          "Примерно в половине случаев",
+          "Часто",
+          "Почти всегда"
+        ],
+        "short": "На разборе называют, кто и где ошибся"
+      }
+    ];
+
+    const PAIRS = [
+      {
+        "id": "B01",
+        "prompt": "План под угрозой. С чего вы обычно начинаете?",
+        "a": "Предлагаю свой порядок действий. Так можно сразу начать работу.",
+        "b": "Спрашиваю коллег, что каждый успеет взять. Потом собираем план."
+      },
+      {
+        "id": "B02",
+        "prompt": "На совещании спорят всё громче. Что вы скорее сделаете?",
+        "a": "Остановлю спор и напомню, что нам нужно решить сегодня.",
+        "b": "Дам людям высказаться, даже если на решение останется меньше времени."
+      },
+      {
+        "id": "B03",
+        "prompt": "Вашу идею резко критикуют при коллегах. Какая мысль обычно приходит первой?",
+        "a": "«Где именно у меня ошибка?»",
+        "b": "«Интересно, как это сейчас выглядит в глазах остальных?»"
+      },
+      {
+        "id": "B04",
+        "prompt": "Вы с коллегой не согласны. На что обычно уходит начало разговора?",
+        "a": "Сначала объясняю, почему для меня это важно.",
+        "b": "Сначала спрашиваю, почему для коллеги это важно."
+      },
+      {
+        "id": "B05",
+        "prompt": "Данных пока не хватает, а пора начинать. Как вы поступите?",
+        "a": "Скажу, из чего пока исхожу, и предложу начать. Если ошиблись, поправим.",
+        "b": "Сначала разберу с коллегами, где мы расходимся. Не хочу переделывать работу через неделю."
+      },
+      {
+        "id": "B06",
+        "prompt": "Вам поставили срок, в который трудно уложиться. Что вы делаете в первую минуту?",
+        "a": "Сразу говорю, что срок не подходит. К обсуждению деталей вернусь чуть позже.",
+        "b": "Прикидываю, что можно успеть к этой дате, и начинаю разговор с объёма."
+      },
+      {
+        "id": "B07",
+        "prompt": "Коллега пропустил срок, о котором вы договорились. Что вам сейчас важнее?",
+        "a": "Поговорить о том, почему так вышло. От этого зависит, как мы будем работать дальше.",
+        "b": "Назначить ближайшую проверку. Хочу раньше узнать, если мы снова не успеваем."
+      },
+      {
+        "id": "B08",
+        "prompt": "Коллега, который обычно вас поддерживает, вдруг выступает против. Как вы начинаете разговор?",
+        "a": "Предлагаю свою версию: «Тебя беспокоит, что работу опять переложат на вашу команду?»",
+        "b": "Спрошу без предположений: «Что тебя смущает в этом варианте?»"
+      },
+      {
+        "id": "B09",
+        "prompt": "Соседняя команда возражает против вашего плана. Что вы проверите первым?",
+        "a": "Какой риск они заметили в самом плане.",
+        "b": "Как изменится их нагрузка, если мы примем их предложение."
+      },
+      {
+        "id": "B10",
+        "prompt": "Эксперт прислал расчёт, решение нужно сегодня. Что для вас весомее?",
+        "a": "В похожих задачах его оценка уже не раз подтверждалась.",
+        "b": "Я вижу, какие исходные данные сильнее всего влияют на вывод."
+      },
+      {
+        "id": "B11",
+        "prompt": "До решения два часа. Коллега предлагает проверить цифры за вас. Как распорядитесь временем?",
+        "a": "Проверю лично. Если возникнут вопросы, смогу сразу ответить.",
+        "b": "Оставлю проверку коллеге. Успею заняться остальными вопросами."
+      },
+      {
+        "id": "B12",
+        "prompt": "В ответ на важное предложение приходит одно слово: «Ок». Что скорее подумаете?",
+        "a": "Похоже, человеку что-то не понравилось.",
+        "b": "Похоже, человек сейчас занят."
+      }
+    ];
+
+    const SCENES = [
+      {
+        "id": "C1",
+        "title": "До сдачи два дня",
+        "intro": {
+          "R1": "В четверг у вас показ для клиента. Партнёр пишет: «Не успеваем. Со вчерашнего дня разбираемся со срочной проблемой у другого клиента. Давай перенесём показ? Завтра обсудим».",
+          "R2": "В четверг две команды должны сдать общую работу. Коллега пишет: «Не успеваем. Двоих забрали на срочную задачу. Давайте перенесём сдачу? Завтра обсудим».",
+          "R3": "В четверг ваша команда сдаёт работу соседнему отделу. Сотрудник пишет: «Не успеваю. Третий день подменяю коллегу. Можно перенести на следующую неделю? Завтра обсудим»."
+        },
+        "act2": [
+          {
+            "mode": "DC",
+            "text": "Составить новый график и сегодня раздать оставшиеся задачи.",
+            "bridge": "Коллега замечает, что две задачи в вашем графике придётся выполнять последовательно."
+          },
+          {
+            "mode": "OK",
+            "text": "«Что точно успеем к четвергу? Давай выберем, что показать, а что отложить».",
+            "bridge": "«Даже если убрать всё необязательное, по одной части у меня пока нет оценки»."
+          },
+          {
+            "mode": "DW",
+            "text": "«Давай поговорим сейчас. Мне хочется понять, что у вас случилось».",
+            "bridge": "«Сейчас могу только коротко. Освобожусь после трёх»."
+          },
+          {
+            "mode": "SW",
+            "text": "Согласиться на перенос и взять разговор с теми, кто ждёт работу, на себя.",
+            "bridge": "В ответ вам напоминают, что от этой даты уже зависят другие люди."
+          },
+          {
+            "mode": "SC",
+            "text": "Ответить «Принято». Сначала самостоятельно проверить, сколько работы осталось.",
+            "bridge": "В списке задач вы видите две незакрытые позиции без оценки срока."
+          }
+        ],
+        "strike": {
+          "R1": "Клиент пишет: «Если в четверг ничего не увидим, к договору сможем вернуться только в следующем квартале». Партнёр молчит уже сорок минут.",
+          "R2": "Заказчик пишет: «Перенос не согласовали. К утру скажите, что получим в четверг». Коллега молчит уже сорок минут.",
+          "R3": "Руководитель напоминает: «Из-за переноса встанут два отдела. К утру нужен план». Сотрудник молчит уже сорок минут."
+        },
+        "act3": [
+          {
+            "mode": "DC",
+            "text": "Взять самую рискованную часть себе и к утру подготовить то, что можно показать."
+          },
+          {
+            "mode": "DW",
+            "text": "Позвонить коллеге. Хочется обсудить всё, прежде чем давать кому-то обещание."
+          },
+          {
+            "mode": "SC",
+            "text": "Самостоятельно проверить остаток работы. Ответить всем, когда появится своя оценка."
+          },
+          {
+            "mode": "OK",
+            "text": "«Что успеешь проверить до трёх? Я пока уточню, что обязательно нужно к четвергу»."
+          },
+          {
+            "mode": "SW",
+            "text": "Подтвердить прежнюю дату. С командой чуть позже решить, что ради неё сдвинуть."
+          }
+        ],
+        "pair": 0
+      },
+      {
+        "id": "C2",
+        "title": "Возражение во время презентации",
+        "intro": {
+          "R1": "Вы показываете партнёрам план, который вчера согласовали с руководителем направления. При всех он говорит: «Мы так быстро не сделаем». В прошлом месяце его команда уже опоздала.",
+          "R2": "Вы представляете заказчику план нескольких команд. Вчера сроки подтвердили все. Сегодня коллега перебивает: «Мы так быстро не сделаем». Его команда уже опоздала в прошлом месяце.",
+          "R3": "Вы рассказываете руководству о плане команды. Вчера его проверили вместе. Сегодня опытный сотрудник говорит при всех: «Мы так быстро не сделаем». В прошлом месяце ему уже пришлось объяснять задержку."
+        },
+        "act2": [
+          {
+            "mode": "DC",
+            "text": "«Вчера мы подтвердили эти даты. Я закончу презентацию, а потом вернёмся к оценке».",
+            "bridge": "«Если сейчас назовём эту дату, все на неё и будут рассчитывать»."
+          },
+          {
+            "mode": "DW",
+            "text": "Пригласить коллегу к экрану и прямо сейчас разобрать с ним расчёты.",
+            "bridge": "Коллега открывает таблицу. Участники спрашивают, сколько времени займёт проверка."
+          },
+          {
+            "mode": "SC",
+            "text": "Записать возражение. После встречи самостоятельно изучить расчёт.",
+            "bridge": "Кто-то из участников уточняет, какую дату пока считать рабочей."
+          },
+          {
+            "mode": "SW",
+            "text": "Поддержать перенос решения. Попросить время подготовить новый план.",
+            "bridge": "В зале спрашивают, можно ли сегодня согласовать хотя бы цель."
+          },
+          {
+            "mode": "OK",
+            "text": "«Что именно не успеваем? Давай сейчас решим, мешает ли это утвердить план».",
+            "bridge": "«Есть этап, по которому мы ещё не получили оценку от поставщика»."
+          }
+        ],
+        "strike": {
+          "R1": "Партнёр спрашивает: «Какую дату я могу назвать клиенту сегодня?» Все ждут вашего ответа.",
+          "R2": "Заказчик спрашивает: «Какую дату я могу записать сегодня?» Встреча заканчивается через пять минут.",
+          "R3": "Ваш руководитель уточняет: «Что я могу пообещать другим отделам уже сегодня?» До конца встречи пять минут."
+        },
+        "act3": [
+          {
+            "mode": "DC",
+            "text": "«Назовите прежнюю дату. За изменения в плане отвечаю я»."
+          },
+          {
+            "mode": "DW",
+            "text": "Предложить остаться с коллегой и заказчиком ещё на десять минут и обсудить сомнения втроём."
+          },
+          {
+            "mode": "OK",
+            "text": "Согласовать сегодня цель. Назначить на завтра время, когда вы с коллегой подтвердите дату."
+          },
+          {
+            "mode": "SC",
+            "text": "Попросить время до вечера, лично проверить спорный расчёт и затем ответить."
+          },
+          {
+            "mode": "SW",
+            "text": "Принять более позднюю дату, которую предлагает коллега. Лучше сразу заложить запас."
+          }
+        ],
+        "pair": 2
+      },
+      {
+        "id": "C3",
+        "title": "У руководства два предложения",
+        "intro": {
+          "R1": "Вы с партнёром готовили одно предложение. Пока вы были недоступны, директор попросил у партнёра ещё один вариант. Тот отправил его от своего имени. Вы впервые видите письмо.",
+          "R2": "Вы с коллегой договорились показать заказчику общий план. Пока вы были на другой встрече, заказчик попросил альтернативу. Коллега её отправил. Вас в копии не было.",
+          "R3": "Вы согласовали с сотрудником план работ. Пока вы были заняты, ваш руководитель попросил вариант подешевле. Сотрудник его прислал. Вы узнали об этом из ответа руководителя."
+        },
+        "act2": [
+          {
+            "mode": "DW",
+            "text": "Позвонить: «Хочу понять, почему ты отправил другой вариант. Можем поговорить сейчас?»",
+            "bridge": "«Меня попросили быстро ответить. Я не думал, что это уже решение»."
+          },
+          {
+            "mode": "DC",
+            "text": "Сразу отправить свой план и объяснить, чем он лучше.",
+            "bridge": "В ответ спрашивают, почему по одному вопросу пришли два разных предложения."
+          },
+          {
+            "mode": "OK",
+            "text": "Предложить сравнить оба варианта перед встречей. Что изменилось в запросе?",
+            "bridge": "«Попросили уложиться в меньший бюджет. Я убрал одну часть работы»."
+          },
+          {
+            "mode": "SC",
+            "text": "Пока ничего не писать. Сперва самому сравнить цифры в обоих вариантах.",
+            "bridge": "Вы замечаете, что новый вариант дешевле, но в нём нет одной важной проверки."
+          },
+          {
+            "mode": "SW",
+            "text": "Поддержать второй вариант. У коллеги была свежая информация от руководства.",
+            "bridge": "В ответ предлагают именно вам обеспечить выполнение нового плана."
+          }
+        ],
+        "strike": {
+          "R1": "Директор предпочёл более дешёвый вариант и просит к трём часам объяснить, стоит ли за что-то доплачивать.",
+          "R2": "Заказчик уже склоняется к более дешёвому варианту. К трём часам ему нужен окончательный ответ.",
+          "R3": "Руководителю понравился вариант подешевле. К трём часам надо сказать, что команда берёт в работу."
+        },
+        "act3": [
+          {
+            "mode": "OK",
+            "text": "Сравнить с коллегой риски двух вариантов. К трём подготовить одно предложение."
+          },
+          {
+            "mode": "DW",
+            "text": "Сначала поговорить с коллегой один на один. Важно разобраться, как вы будете отвечать на такие запросы вдвоём."
+          },
+          {
+            "mode": "DC",
+            "text": "Выбрать вариант самому и попросить впредь согласовывать с вами предложения перед отправкой."
+          },
+          {
+            "mode": "SC",
+            "text": "Передать коллеге слово на встрече. Свою оценку рисков прислать отдельно письмом."
+          },
+          {
+            "mode": "SW",
+            "text": "Поддержать более дешёвый вариант и взять на себя свою часть работы."
+          }
+        ],
+        "pair": 6
+      },
+      {
+        "id": "C4",
+        "title": "Встреча прошла без вас",
+        "intro": {
+          "R1": "Условия работы с клиентом изменили на встрече без вас и ещё двух руководителей. Организатор пишет: «Клиент дал пятнадцать минут на ответ. Позвали тех, кто был рядом».",
+          "R2": "Решение касается сразу нескольких команд. Встречу собрали за пятнадцать минут. Вас и ещё двух участников не позвали. Организатор пишет: «Нужно было ответить сразу».",
+          "R3": "Другому отделу пообещали часть времени вашей команды. На встречу не позвали ни вас, ни ещё одного руководителя. Организатор пишет: «Нас попросили решить за пятнадцать минут»."
+        },
+        "act2": [
+          {
+            "mode": "DW",
+            "text": "Позвонить организатору. Хочется сразу поговорить о том, почему обошлись без вас.",
+            "bridge": "«Сейчас не могу говорить, я ещё у клиента»."
+          },
+          {
+            "mode": "DC",
+            "text": "Попросить заново согласовать решение. За свою часть работы вы отвечаете сами.",
+            "bridge": "«Я уже подтвердил новые условия. Что именно придётся изменить?»"
+          },
+          {
+            "mode": "SC",
+            "text": "Ответить «Увидел». Сначала самостоятельно посмотреть, как решение повлияет на работу.",
+            "bridge": "В материалах встречи вы находите две задачи, о которых никто не упомянул."
+          },
+          {
+            "mode": "OK",
+            "text": "«У нас из-за этого меняются две задачи. Когда сегодня сможем их сверить?»",
+            "bridge": "«Напиши коротко. Посмотрю, когда освобожусь»."
+          },
+          {
+            "mode": "SW",
+            "text": "Согласиться с решением и сообщить команде, что планы придётся перестроить.",
+            "bridge": "Команда спрашивает, какую из прежних задач тогда можно отложить."
+          }
+        ],
+        "strike": {
+          "R1": "В календаре появляется ещё одна встреча по клиенту, снова без вас. Три часа на ваше сообщение никто не отвечает.",
+          "R2": "Вы видите в календаре следующую встречу по своей части проекта. Вас опять нет в списке. Три часа вам никто не отвечает.",
+          "R3": "Завтра будут распределять работу вашей команды. В приглашении вас снова нет. Три часа вам никто не отвечает."
+        },
+        "act3": [
+          {
+            "mode": "DC",
+            "text": "Сообщить всем участникам, какие решения по вашей части работы вы берёте на себя."
+          },
+          {
+            "mode": "DW",
+            "text": "Ещё раз предложить организатору поговорить вдвоём сегодня. Важно понять, почему это повторяется."
+          },
+          {
+            "mode": "SC",
+            "text": "Проверить новый план самому и письменно перечислить последствия. На встречу пока не проситься."
+          },
+          {
+            "mode": "SW",
+            "text": "Принять новый порядок. Перестроить свою часть работы под решение участников встречи."
+          },
+          {
+            "mode": "OK",
+            "text": "«Добавь меня на десять минут. По двум задачам нужен общий срок»."
+          }
+        ],
+        "pair": 11
+      },
+      {
+        "id": "C5",
+        "title": "Три часа на решение",
+        "intro": {
+          "R1": "До решения о контракте три часа. Эксперт рекомендует подписывать. Большую часть цифр проверили с помощью ИИ. В утренней сводке вы заметили отклонение, которого в отчёте нет. Эксперт отвечает за быстрый старт, а за результат через квартал — вы.",
+          "R2": "До начала общей работы три часа. Эксперт рекомендует начинать. Расчёт проверили с помощью ИИ, но в нём нет отклонения из утренней сводки. Для эксперта важна дата старта. За результат через квартал будут спрашивать с вашей команды.",
+          "R3": "Новый способ работы нужно утвердить к обеду. Специалист и проверка с помощью ИИ дают один вывод: можно начинать. Утром ваша команда увидела отклонение, которого нет в отчёте. Специалист отвечает за срок запуска, вы — за работу команды после него."
+        },
+        "act2": [
+          {
+            "mode": "OK",
+            "text": "Вместе с экспертом проверить одно отклонение и договориться, при каком результате можно начинать.",
+            "bridge": "«Данных мало. Можно за полчаса поднять первичные цифры»."
+          },
+          {
+            "mode": "SW",
+            "text": "Принять рекомендацию. Эксперт знает эту работу и уже проверил расчёт.",
+            "bridge": "Сотрудник пишет: «Мы только что увидели это отклонение ещё раз»."
+          },
+          {
+            "mode": "DC",
+            "text": "Остановить подготовку к старту и собрать собственную проверку.",
+            "bridge": "Эксперт спрашивает, какая конкретно проверка позволит вам дать ответ."
+          },
+          {
+            "mode": "SC",
+            "text": "Взять полчаса и лично посмотреть первичные данные до обсуждения.",
+            "bridge": "В исходном файле вы находите утреннее значение. Причина отклонения пока неясна."
+          },
+          {
+            "mode": "DW",
+            "text": "Собрать эксперта и команду на разговор. Хочется услышать обе версии в одной комнате.",
+            "bridge": "Один участник считает это случайностью, другой просит повторить проверку."
+          }
+        ],
+        "strike": {
+          "R1": "До ответа сорок пять минут. Партнёр напоминает, что под старт уже зарезервированы люди и деньги.",
+          "R2": "Остаётся сорок пять минут. Заказчик напоминает, что под прежнюю дату уже выделены люди и деньги.",
+          "R3": "Остаётся сорок пять минут. Руководитель напоминает, что другие команды уже подстроились под сегодняшнее решение."
+        },
+        "act3": [
+          {
+            "mode": "SW",
+            "text": "Подтвердить старт по рекомендации эксперта. Его оценка и повторная проверка совпали."
+          },
+          {
+            "mode": "OK",
+            "text": "Договориться о пробном запуске. Заранее назвать, при каком отклонении остановитесь и кто его проверит."
+          },
+          {
+            "mode": "DC",
+            "text": "Принять решение о переносе. Вернуться к запуску после новой полной проверки."
+          },
+          {
+            "mode": "SC",
+            "text": "Оставшиеся сорок пять минут потратить на личную проверку исходных данных."
+          },
+          {
+            "mode": "DW",
+            "text": "Позвать участников на короткий разговор. Попросить каждого вслух назвать риск, который для него важнее всего."
+          }
+        ],
+        "pair": 9
+      },
+      {
+        "id": "C6",
+        "title": "Кто проверял работу в конце?",
+        "intro": {
+          "R1": "В совместной работе двух подразделений произошла ошибка. В письмах никто явно не принял последнюю проверку. При заказчике руководитель другого подразделения говорит: «Мы свою часть сделали. Конечный результат проверяли вы».",
+          "R2": "Две команды передавали друг другу работу, и в конце пропустили ошибку. В переписке не сказано, кто делает последнюю проверку. На общей встрече коллега говорит: «Мы свою часть сделали. Дальше проверяли вы».",
+          "R3": "В работе, которую передавали из отдела в отдел, пропустили ошибку. В переписке конечная проверка ни за кем не закреплена. При вашем руководителе коллега говорит: «Мы свою часть сделали. Проверка была на вашей команде»."
+        },
+        "act2": [
+          {
+            "mode": "DC",
+            "text": "Показать переписку и попросить руководителя закрепить последнюю проверку за соседней командой.",
+            "bridge": "Коллега открывает то же письмо: «Я здесь вижу договорённость только про передачу файла»."
+          },
+          {
+            "mode": "DW",
+            "text": "Предложить проговорить всю последовательность при участниках встречи.",
+            "bridge": "Руководитель уточняет, можно ли за оставшееся время дойти до решения."
+          },
+          {
+            "mode": "SW",
+            "text": "Принять ответственность на свою команду и сразу заняться исправлением.",
+            "bridge": "В протоколе появляется запись, что проверку пропустила ваша команда."
+          },
+          {
+            "mode": "SC",
+            "text": "Пока выслушать коллег. После встречи самостоятельно проверить историю передачи.",
+            "bridge": "Вас спрашивают, есть ли возражения к такому описанию ошибки."
+          },
+          {
+            "mode": "OK",
+            "text": "Вместе найти в переписке, кому передали работу и кто её принял.",
+            "bridge": "Обе команды находят подтверждение передачи. Подтверждения финальной проверки нет."
+          }
+        ],
+        "strike": {
+          "R1": "Заказчик просит назвать сегодня одного человека, который ответит за следующий запуск.",
+          "R2": "Руководитель спрашивает: «Кто отвечает за то, чтобы ошибка не повторилась при следующей сдаче?»",
+          "R3": "Ваш руководитель просит к концу встречи сказать, кто проверит следующую передачу работы."
+        },
+        "act3": [
+          {
+            "mode": "DC",
+            "text": "Взять последнюю проверку под личный контроль и сообщить командам, как они будут сдавать работу."
+          },
+          {
+            "mode": "DW",
+            "text": "Попросить обе команды сейчас высказаться. Хочется понять, почему каждый считал проверку чужой задачей."
+          },
+          {
+            "mode": "OK",
+            "text": "Вместе назначить, кто проверяет результат и как подтверждает приёмку."
+          },
+          {
+            "mode": "SW",
+            "text": "Согласиться, что за следующую проверку ответит ваша команда. Так работу можно продолжить уже сегодня."
+          },
+          {
+            "mode": "SC",
+            "text": "Взять время до конца дня. Разобрать документы и затем письменно предложить ответственного."
+          }
+        ],
+        "pair": 1
+      }
+    ];
+
+    const NOTES = {
+      "D1": {
+        "scene": "C1",
+        "title": "Коллега молчит сорок минут",
+        "question": "Как вы объясняете эту паузу?",
+        "placeholder": "Ваша версия"
+      },
+      "D2": {
+        "scene": "C4",
+        "title": "Вас снова не позвали на встречу",
+        "question": "Почему, по-вашему, организатор решил без вас?",
+        "placeholder": "Ваша версия"
+      }
+    };
+
+    const MODES = {
+      "DC": {
+        "label": "Взять решение на себя",
+        "inf": "взять решение на себя",
+        "first": "Беру решение на себя",
+        "question": "Когда срок горит и я сразу раздаю задачи, тебе так проще или лучше сначала свериться?",
+        "memo": "Скажите, что сможете решить сами и к какому часу вернётесь. Тогда мне легче оставить задачу у вас.",
+        "phrase": "«Что ты можешь проверить сам и когда вернёшься с ответом?»",
+        "past": "брали решение на себя"
+      },
+      "SC": {
+        "label": "Взять паузу и проверить",
+        "inf": "взять паузу и проверить",
+        "first": "Беру паузу и проверяю",
+        "question": "Когда я пишу «посмотрю», ты уже ставишь дату в план или ждёшь моего подтверждения?",
+        "memo": "Пришлите вопрос заранее. Если ответ нужен сегодня, скажите к какому часу.",
+        "phrase": "«Дай мне полчаса проверить цифры. В три вернусь с ответом».",
+        "past": "брали паузу, чтобы проверить детали"
+      },
+      "SW": {
+        "label": "Принять предложение коллеги",
+        "inf": "принять предложение коллеги",
+        "first": "Принимаю предложение коллеги",
+        "question": "Когда я отвечаю «ладно, беру», ты слышишь твёрдое «да» или замечаешь, если я сомневаюсь?",
+        "memo": "Перед тем как записать за мной задачу, спросите, что мне придётся перенести ради неё.",
+        "phrase": "«Возьму это к пятнице, если сдвинем другую задачу. Что важнее?»",
+        "past": "принимали предложение коллеги"
+      },
+      "DW": {
+        "label": "Поговорить прямо сейчас",
+        "inf": "поговорить прямо сейчас",
+        "first": "Предлагаю поговорить сразу",
+        "question": "Когда я сразу предлагаю созвониться, тебе так проще или хочется сначала подумать?",
+        "memo": "Если не можете говорить сейчас, напишите, когда сможете. Так мне легче дождаться.",
+        "phrase": "«Мне нужен ответ сегодня. Когда тебе будет удобно обсудить?»",
+        "past": "предлагали поговорить сразу"
+      },
+      "OK": {
+        "label": "Договориться о следующем шаге",
+        "inf": "договориться о следующем шаге",
+        "first": "Договариваюсь о следующем шаге",
+        "question": "Когда мы заканчиваем разговор словами «договорились», мы оба точно знаем, кто делает следующий шаг?",
+        "memo": "Назовите, что берёте на себя и где нужен мой ответ. Тогда проще выбрать, с чего начать.",
+        "phrase": "«Что каждый из нас сделает до завтра и когда сверимся?»",
+        "past": "договаривались о следующем шаге"
+      },
+      "MIX": {
+        "label": "Несколько способов поровну",
+        "inf": "действовать по-разному",
+        "first": "Выбор зависел от ситуации",
+        "question": "Когда сроки горят, в какой момент нам лучше созвониться, а когда хватит сообщения?",
+        "memo": "Спросите, что сейчас удобнее: быстро поговорить, взять время на проверку или сразу принять решение.",
+        "phrase": "«Мне сейчас лучше подумать или нам полезнее решить вместе?»"
+      }
+    };
+
+    const EXAMPLES = [
+      {
+        "name": "Алексей",
+        "role": "руководит разработкой",
+        "mode": "SC",
+        "counts": [0, 4, 0, 1, 1]
+      },
+      {
+        "name": "Марина",
+        "role": "архитектор",
+        "mode": "DC",
+        "counts": [4, 0, 0, 1, 1]
+      },
+      {
+        "name": "Денис",
+        "role": "ведёт проекты",
+        "mode": "SW",
+        "counts": [0, 1, 4, 0, 1]
+      }
+    ];
+
+    const STORIES = {
+      "DC+SC": {
+        "title": "Один уже распределяет задачи, другой ещё проверяет срок",
+        "summary": "Один ждёт подтверждения, чтобы ответить заказчику. Второму нужно время, чтобы отвечать за свою оценку.",
+        "usual": [
+          "Успеем к пятнице? Мне уже нужно поставить дату.",
+          "Посмотрю."
+        ],
+        "clar": [
+          "Когда сможешь сказать, реальна ли пятница?",
+          "До трёх проверю две задачи. Если не проходим, сразу напишу."
+        ],
+        "rules": [
+          "Отдельно называть дату сдачи и время, когда её сможете подтвердить.",
+          "Тот, кто берёт паузу, говорит, что проверит и когда ответит.",
+          "Если ждать уже нельзя, уточнять, какое решение обратимо и можно ли принять его сейчас."
+        ]
+      },
+      "DC+SW": {
+        "title": "Один предлагает срок, другой отвечает «беру»",
+        "summary": "Согласие легко принять за подтверждение и срока, и всего объёма.",
+        "usual": [
+          "Добавим ещё отчёт к пятнице?",
+          "Ладно, беру."
+        ],
+        "clar": [
+          "Если добавим отчёт, что у тебя сдвинется?",
+          "До пятницы успею либо с отчётом, либо с расчётом. Выберем?"
+        ],
+        "rules": [
+          "До обещания спросить, какую работу придётся отложить.",
+          "Вместе выбрать, что важнее, если обе задачи в срок не помещаются.",
+          "После оценки объёма ещё раз подтвердить дату."
+        ]
+      },
+      "DC+DW": {
+        "title": "Один уже выбрал план, другому ещё важно поговорить",
+        "summary": "Первому надо начать работу. У второго остался вопрос, от которого решение может измениться.",
+        "usual": [
+          "План такой. Я уже отправляю задачи команде.",
+          "Погоди, а мы можем сначала это обсудить?"
+        ],
+        "clar": [
+          "Первая часть уже в работе. Что ещё важно проверить?",
+          "Один вопрос про сроки. Если ответим на него сейчас, остальное можно начинать."
+        ],
+        "rules": [
+          "Сказать, что уже решили, а что ещё открыто.",
+          "Перед созвоном назвать один вопрос, который может изменить план.",
+          "В конце проговорить, кто сообщит команде о результате."
+        ]
+      },
+      "DW+SC": {
+        "title": "Одному легче созвониться, другому нужно время до разговора",
+        "summary": "Для одного звонок экономит время. Второму проще ответить, когда под рукой будут данные.",
+        "usual": [
+          "Давай созвонимся сейчас?",
+          "Сейчас неудобно."
+        ],
+        "clar": [
+          "Мне надо решить до пяти. Когда удобно поговорить?",
+          "В четыре. До этого успею проверить цифры и пришлю их тебе."
+        ],
+        "rules": [
+          "В приглашении писать, какой вопрос хотите решить.",
+          "В ответ на «сейчас не могу» предлагать время разговора.",
+          "Если вопрос помещается в две строки, сначала отправить их в чат."
+        ]
+      },
+      "DW+SW": {
+        "title": "Один хочет обсудить подробнее, второй готов согласиться",
+        "summary": "Быстрое «давай» может закончить разговор раньше, чем прозвучит возражение.",
+        "usual": [
+          "Давай сейчас созвонимся и пройдём всё ещё раз?",
+          "Да, давай."
+        ],
+        "clar": [
+          "Есть что-то, с чем ты пока не согласен? Можно и без звонка.",
+          "Есть один вопрос про пятницу. Его бы обсудить, а остальное уже понятно."
+        ],
+        "rules": [
+          "Спросить, что осталось неясным, до назначения звонка.",
+          "Назвать хотя бы одно условие, от которого зависит согласие.",
+          "Закончить разговор, когда договорились по этому условию."
+        ]
+      },
+      "SC+SW": {
+        "title": "Один берёт паузу, второй уже согласился",
+        "summary": "После двух коротких сообщений оба могут решить, что договорились. Только один ещё проверяет, а второй уже строит планы.",
+        "usual": [
+          "Посмотрю, что там с пятницей.",
+          "Хорошо, беру остальное."
+        ],
+        "clar": [
+          "Я пока только проверяю, реальна ли пятница. Скажу до обеда.",
+          "Тогда до обеда я только подготовлю материалы. Дату команде скажем после твоего ответа."
+        ],
+        "rules": [
+          "Уточнять, что уже можно передавать команде.",
+          "Записать, какой вопрос пока открыт и за кем ответ.",
+          "Не считать паузу подтверждением срока."
+        ]
+      },
+      "DC+DC": {
+        "title": "У каждого уже есть план",
+        "summary": "Оба готовы взять решение на себя. Команде легко получить два разных поручения.",
+        "usual": [
+          "У меня команда уже исправляет ошибку.",
+          "А я жду от них готовый показ."
+        ],
+        "clar": [
+          "У нас на одних людей две задачи. Что потеряем, если отложим показ?",
+          "Клиенту нужен один экран. Давай оставим одного человека на него, остальных — на ошибку."
+        ],
+        "rules": [
+          "Назвать обе задачи и выяснить, нужны ли им одни и те же люди.",
+          "До поручений сравнить последствия переноса каждой задачи.",
+          "Договориться, кто отправит команде окончательный план."
+        ]
+      },
+      "SC+SC": {
+        "title": "Оба взяли время подумать",
+        "summary": "Пауза удобна обоим. Момент, когда пора вернуться к вопросу, может остаться неназванным.",
+        "usual": [
+          "Я посмотрю расчёт.",
+          "Я тоже ещё проверю со своей стороны."
+        ],
+        "clar": [
+          "Я проверю объём до двух. Ты посмотришь зависимости?",
+          "Да. В два обменяемся выводами, даже если не всё будет ясно."
+        ],
+        "rules": [
+          "Разделить, кто что проверяет.",
+          "Назначить время следующего сообщения.",
+          "В это время написать даже с неполным ответом."
+        ]
+      },
+      "SW+SW": {
+        "title": "Оба готовы уступить. Кто тогда выберет?",
+        "summary": "Иногда приятно быстро договориться, но бывает, что каждый согласился из уважения к другому.",
+        "usual": [
+          "Как тебе удобнее, так и сделаем.",
+          "Мне тоже подходит любой вариант."
+        ],
+        "clar": [
+          "Если выбирать по работе, мне удобнее в пятницу. А у тебя что упирается в четверг?",
+          "В четверг свободен специалист. Давай проверку сделаем тогда, а сдачу оставим в пятницу."
+        ],
+        "rules": [
+          "До согласия по очереди назвать собственное предпочтение.",
+          "Уточнить по одному ограничению с каждой стороны.",
+          "Записать выбранный вариант и кто его подтвердит."
+        ]
+      },
+      "DW+DW": {
+        "title": "Оба хотят поговорить сразу",
+        "summary": "Разговор нужен обоим, хотя каждый может ждать от него ответа на свой вопрос.",
+        "usual": [
+          "Созвонимся? Мне надо назвать срок.",
+          "Да. Я как раз хочу обсудить, почему вырос объём."
+        ],
+        "clar": [
+          "У нас два вопроса. Сначала разберём объём, потом назовём срок?",
+          "Давай. Покажу две новые задачи и решим, что можно отложить."
+        ],
+        "rules": [
+          "В начале перечислить оба вопроса.",
+          "Выбрать, от какого ответа зависит второй.",
+          "В конце записать, что решили и кто вернётся с остальным."
+        ]
+      },
+      "OK": {
+        "title": "Что именно вы уже согласовали?",
+        "summary": "Даже после хорошего разговора можно разойтись с разными ожиданиями от следующего шага.",
+        "usual": [
+          "Тогда в пятницу вернёмся к вопросу?",
+          "Договорились."
+        ],
+        "clar": [
+          "В пятницу мы только сверяем черновик или отдаём готовое?",
+          "Сверяем черновик утром. После этого подтвердим день сдачи."
+        ],
+        "rules": [
+          "Уточнить, какой результат ждёте к следующей встрече.",
+          "Назвать, кто за него отвечает.",
+          "Договориться, как предупредите друг друга, если срок окажется под угрозой."
+        ]
+      },
+      "MIX": {
+        "title": "В какой момент вам нужен ответ друг от друга?",
+        "summary": "В ответах нет одного общего для всех эпизодов способа действовать. Проще начать с конкретного сообщения, которое оба хорошо помните.",
+        "usual": [
+          "Сможешь посмотреть сегодня?",
+          "Да, посмотрю."
+        ],
+        "clar": [
+          "Мне к четырём нужен окончательный ответ или пока хватит оценки?",
+          "Пока оценки. Если понадобится ещё время, просто назови, когда вернёшься."
+        ],
+        "rules": [
+          "Выбрать одну реальную переписку и вспомнить, чего каждый тогда ждал.",
+          "Различать просьбу посмотреть и просьбу подтвердить.",
+          "Оговорить время ответа, если от него зависит работа другого."
+        ]
+      }
+    };
+
+    const MODE_ORDER = ['DC','SC','SW','DW','OK'];
+    const DISPLAY_ORDER = ['DC','DW','SC','SW','OK','MIX'];
+    const SCALE = ['Точно А','Скорее А','Поровну','Скорее Б','Точно Б'];
+    const SESSION_KEY = 'stress-switch-12-v2';
+    const own = (map, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(map,key);
+    const safe = value => String(value ?? '').replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const integer = (n,min,max) => Number.isInteger(n) && n >= min && n <= max;
+    const clone = value => JSON.parse(JSON.stringify(value));
+
+    function fresh() {
+      return {screen:'welcome',stage:'role',anchorIdx:0,pairIdx:0,sceneIdx:0,phase:'act2',
+        name:'',role:'',anchors:{},answers:{},choices:{},notes:{D1:'',D2:''},tab:'profile',invite:null,partner:null,
+        isDemo:false,examplePair:false,mapState:'both',started:false};
+    }
+
+    function noteId(i) { return i === 0 ? 'D1' : i === 3 ? 'D2' : ''; }
+
+    function complete(s) {
+      return ROLES.some(r=>r.id===s.role) && ANCHORS.every(a=>integer(s.anchors[a.id],1,5)) &&
+        PAIRS.every(p=>integer(s.answers[p.id],1,5)) && SCENES.every(sc=> {
+          const v=s.choices[sc.id];return v && integer(v.first,0,4) && integer(v.last,0,4);
+        }) && Object.keys(NOTES).every(k=>typeof s.notes[k]==='string' && s.notes[k].trim());
+    }
+
+    function readSession() {
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (!saved || saved.v!==2 || !saved.state || !saved.state.started || saved.state.isDemo) return null;
+        const s=Object.assign(fresh(),saved.state);
+        if (!['context','pairs','scenes','open','report','dyadic'].includes(s.screen) || typeof s.name!=='string' ||
+          !integer(s.anchorIdx,0,2)||!integer(s.pairIdx,0,11)||!integer(s.sceneIdx,0,5) ||
+          ![s.anchors,s.answers,s.choices,s.notes].every(v=>v && typeof v==='object' && !Array.isArray(v))) return null;
+        if (typeof s.notes.D1!=='string'||typeof s.notes.D2!=='string'||
+            (['report','dyadic'].includes(s.screen) && !complete(s))) return null;
+        if (s.screen==='open' && !noteId(s.sceneIdx)) return null;
+        if (s.invite) s.invite=readParticipant(s.invite);
+        if (s.partner) s.partner=readParticipant(s.partner);
+        if (s.screen==='dyadic' && !s.partner) s.screen='report';
+        return s;
+      } catch (_) { return null; }
+    }
+
+    let state=fresh(), shared=null, returnState=null, decodedError=false, lastFocus=null, shownShare=null;
+    let toastTimer;
+
+    function save() {
+      if (!state.started || state.isDemo || shared || state.screen==='welcome') return;
+      try { sessionStorage.setItem(SESSION_KEY,JSON.stringify({v:2,state})); } catch (_) {}
+    }
+
+    function most(counts) {
+      const high=Math.max(...counts);
+      const modes=MODE_ORDER.filter((_,i)=>counts[i]===high);
+      return high>0 && modes.length===1 ? modes[0] : 'MIX';
+    }
+
+    function inScenes(n) {
+      return ['ни в одной из шести ситуаций','в одной ситуации из шести','в двух ситуациях из шести','в трёх ситуациях из шести','в четырёх ситуациях из шести','в пяти ситуациях из шести','во всех шести ситуациях'][n];
+    }
+
+    function profile(s) {
+      if (!complete(s)) return null;
+      const before=[0,0,0,0,0], after=[0,0,0,0,0], changes=new Map();
+      const scenes=SCENES.map(sc=>{
+        const choice=s.choices[sc.id], first=sc.act2[choice.first], last=sc.act3[choice.last];
+        before[MODE_ORDER.indexOf(first.mode)]++; after[MODE_ORDER.indexOf(last.mode)]++;
+        const key=first.mode+'/'+last.mode;
+        if (first.mode!==last.mode) changes.set(key,(changes.get(key)||0)+1);
+        return {sc,first,last,key};
+      });
+      const changed=scenes.filter(x=>x.first.mode!==x.last.mode);
+      const sorted=Array.from(changes.entries()).sort((a,b)=>b[1]-a[1]);
+      const sole=sorted.length && (!sorted[1] || sorted[0][1]>sorted[1][1]);
+      const key=sole ? sorted[0][0] : '';
+      const example=(key && changed.find(x=>x.key===key))||changed[0]||scenes[0];
+      let headline, detail;
+      if (!changed.length) {
+        headline='Вы сохраняли выбранный подход во всех шести ситуациях';
+        detail='Когда появлялась новая трудность, вы каждый раз выбирали действие того же типа, что и в начале эпизода.';
+      } else if (sole) {
+        const [from,to]=key.split('/');
+        headline='Сначала вы '+MODES[from].past+', а после осложнения '+MODES[to].past;
+        detail='Так было '+inScenes(sorted[0][1])+'.'+(sorted[0][1]===changed.length?'':' Всего вы изменили подход '+inScenes(changed.length)+'.');
+      } else {
+        headline='В разных ситуациях вы меняли подход по-разному';
+        detail='После осложнения вы выбрали другой способ действия '+inScenes(changed.length)+'. Несколько переходов встретились одинаково часто.';
+      }
+      return {name:s.name.trim(),mode:most(after),counts:after,before,scenes,example,changed:changed.length,headline,detail};
+    }
+
+    function declared(s,i) {
+      const pair=PAIRS[i], v=s.answers[pair.id];
+      return {prompt:pair.prompt, answer:v===3?'Поровну. А: «'+pair.a.replace(/^«|»$/g,'')+'» Б: «'+pair.b.replace(/^«|»$/g,'')+'»':v<3?pair.a:pair.b, strength:SCALE[v-1], pair, value:v};
+    }
+
+    function demoState() {
+      const s=fresh();s.name='Саша';s.role='R2';s.isDemo=true;s.screen='report';
+      s.anchors={A_DIR:4,A_PWR:2,A_ERR:3};
+      PAIRS.forEach((p,i)=>{s.answers[p.id]=[4,2,1,3,2,4,1,5,4,2,4,2][i]});
+      SCENES.forEach((sc,i)=>{s.choices[sc.id]={first:sc.act2.findIndex(o=>o.mode===['OK','OK','SC','DW','OK','SC'][i]),last:sc.act3.findIndex(o=>o.mode===['DC','DC','SC','DW','DC','OK'][i])}});
+      s.notes={D1:'Может, у коллеги пока нет цифр и он ждёт ответа команды.',D2:'Похоже, решение нужно было дать сразу. Я бы уточнил, кого позовут в следующий раз.'};return s;
+    }
+
+    function pack(data) {
+      return btoa(Array.from(new TextEncoder().encode(JSON.stringify(data)),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }
+
+    function unpack(token) {
+      if(!/^[A-Za-z0-9_-]{1,2400}$/.test(token))return null;
+      try {return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));} catch(_){return null;}
+    }
+
+    function participant(p) {return {n:p.name.trim().slice(0,40),m:p.mode,c:p.counts.slice()};}
+
+    function readParticipant(raw) {
+      if(!raw||typeof raw.n!=='string'||(raw.n.length>80)||!own(MODES,raw.m))return null;
+      const n=raw.n.trim().slice(0,40);
+      if(raw.c!==undefined) {
+        if(!Array.isArray(raw.c)||raw.c.length!==5||!raw.c.every(v=>integer(v,0,6))||
+          raw.c.reduce((a,b)=>a+b,0)!==6||most(raw.c)!==raw.m)return null;
+        return {n,m:raw.m,c:raw.c.slice()};
+      }
+      return {n,m:raw.m};
+    }
+
+    function legacyPerson(o) {
+      if(!o || typeof o.n!=='string' || o.n.length>80)return null;
+      const oldCode=o.q||o.m;
+      if(!['DC','SC','SW','DW'].includes(oldCode))return null;
+      return readParticipant({n:['Вы','Коллега'].includes(o.n)?'':o.n,m:oldCode});
+    }
+
+    function readShare(raw) {
+      if(typeof raw!=='string')return null;
+      const str=raw.trim(), match=str.match(/(?:[#?](pair|partner|together)=|\b(SS1|SS2)-)([A-Za-z0-9_-]+)/);
+      if(!match && !/^[A-Za-z0-9_-]{8,2400}$/.test(str))return null;
+      const obj=unpack(match?match[3]:str);if(!obj||typeof obj!=='object')return null;
+      const together=match && (match[1]==='together'||match[2]==='SS2');
+      if(together) {
+        if(![1,2].includes(obj.v))return null;
+        const parse=obj.v===2?readParticipant:legacyPerson,a=parse(obj.a),b=parse(obj.b);return a&&b?{both:{a,b}}:null;
+      }
+      const person=obj.v===2 ? (Array.isArray(obj.c)&&readParticipant(obj)) : legacyPerson(obj);
+      return person?{person}:null;
+    }
+
+    function publicBase() {
+      if(!/^https?:$/.test(location.protocol))return '';
+      const host=location.hostname.toLowerCase();
+      if(!host.includes('.')||/\.localhost$|\.local$|\.internal$|\.test$|\.oaiusercontent\.com$|\.usercontent\.goog$|^127\.|^10\.|^192\.168\.|^172\.(?:1[6-9]|2\d|3[01])\.|^169\.254\./.test(host))return '';
+      return location.origin+location.pathname;
+    }
+
+    function address(kind,data) {
+      const base=publicBase();
+      return base ? base+(kind==='together'?'#together=':'#pair=')+pack(data) : (kind==='together'?'SS2-':'SS1-')+pack(data);
+    }
+
+    function pairView() {
+      if(shared)return shared;
+      const mine=profile(state);
+      return mine && state.partner ? {a:state.partner,b:participant(mine)} : null;
+    }
+
+    function named(pair) {
+      const a={...pair.a},b={...pair.b};
+      a.n ||= b.n?'Коллега':'Участник 1';b.n ||= a.n==='Участник 1'?'Участник 2':'Коллега';
+      if(a.n===b.n){a.n+=' (1)';b.n+=' (2)';}
+      return {a,b};
+    }
+
+    function pairStory(raw) {
+      const p=named(raw),[a,b]=[p.a,p.b].sort((a,b)=>DISPLAY_ORDER.indexOf(a.m)-DISPLAY_ORDER.indexOf(b.m));
+      const key=[a.m,b.m].includes('MIX')?'MIX':[a.m,b.m].includes('OK')?'OK':a.m+'+'+b.m;
+      return {a,b,story:STORIES[key],key};
+    }
+
+    function shareText(kind) {
+      const base=publicBase();
+      if(kind==='test') {
+        return {kind,title:'Отправить тест',address:base,note:base?'Ссылка ведёт на первый экран.':'Приложите к сообщению HTML-файл с тестом.',
+          text:'Когда ты пишешь «посмотрю», это уже «беру» или пока «уточню и вернусь»? Тут тест про такие рабочие разговоры. Пройдём и сравним?'+(base?'\n\n'+base:'\n\nОткрой приложенный HTML-файл в браузере.')};
+      }
+      const together=kind==='together';
+      const p=together?pairView():participant(profile(state));
+      const link=address(kind,together?{v:2,a:p.a,b:p.b}:{v:2,...p});
+      const intro=together?'Вот наш разбор. Узнаёшь наш последний аврал? Какую из трёх договорённостей стоит попробовать?':MODES[p.m].question+' Мой результат уже готов. Пройдёшь тоже? Сравним, как мы понимаем друг друга.';
+      const note=together?'По этой ссылке или коду открывается общий разбор. Личных заметок и отдельных ответов в нём нет.':'В приглашении есть ваше имя, если вы его указали, и сводка решений в шести ситуациях. Отдельные ответы и заметки остаются у вас.';
+      return {kind,title:together?'Отправить общий разбор':'Пригласить коллегу',address:link,note:note+(base?'':' Отправьте вместе с кодом этот же HTML-файл.'),
+        text:intro+(base?'':'\n\nОткрой приложенный HTML-файл, нажми «У меня есть приглашение» и вставь этот код.')+'\n\n'+link};
+    }
+
+    function btn(action,label,primary=false,disabled=false) {
+      return '<button type="button" class="'+(primary?'btn-primary':'btn-secondary')+'" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+    }
+    function alt(action,text){return '<button type="button" class="link-button" data-action="'+action+'">'+text+'</button>';}
+    function header(eyebrow,title,sub='') {
+      return '<div class="section-head"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>';
+    }
+    function nav() {
+      const root=document.getElementById('top-nav');
+      const labels={welcome:'',context:state.stage==='role'?'Ваша работа':'Ваша команда · '+(state.anchorIdx+1)+' из 3',
+        pairs:'Пары ответов · '+(state.pairIdx+1)+' из 12',scenes:'Ситуации · '+(state.sceneIdx+1)+' из 6',
+        open:'Заметка · '+(state.sceneIdx===0?'1':'2')+' из 2',report:state.isDemo?'Пример отчёта':'Личный отчёт',dyadic:'Разбор для двоих'};
+      root.innerHTML='<div class="nav-inner"><button type="button" class="brand" data-action="home"><span class="brand-mark" aria-hidden="true">↗</span>Стресс-переключатель</button>'+
+        (labels[state.screen]?'<span class="progress-label">'+labels[state.screen]+'</span>':'')+'</div>';
+    }
+    function codeForm() {
+      return '<details class="entry"><summary>У меня есть приглашение</summary><label class="field" for="share-input">Вставьте ссылку, код или сообщение целиком</label><textarea rows="2" id="share-input" spellcheck="false"></textarea><div class="actions">'+btn('read-code','Открыть')+'</div><p id="entry-error" role="status" class="fine"></p></details>';
+    }
+    function welcome() {
+      const draft=readSession(),have=draft && complete(draft),inv=state.invite;
+      const lead=inv?'<div class="notice"><b>'+(inv.n?'Вас приглашает '+safe(inv.n)+'.':'Коллега приглашает вас пройти тест.')+'</b> '+(have?'В этой вкладке уже есть ваш результат. Можно сразу открыть разбор для двоих.':'В конце вы увидите общий разбор и сможете отправить его обратно.')+'</div>':'';
+      const resume=draft?btn('resume',have?(inv?'Открыть наш общий разбор':'Открыть мой результат'):'Продолжить с того же места',true):'';
+      return '<section>'+lead+(decodedError?'<p class="notice">Приглашение не прочиталось. Попросите коллегу прислать сообщение целиком или начните тест самостоятельно.</p>':'')+
+        '<div class="glass-strong hero"><div>'+header('Рабочие ситуации','Как с вами работать,<br>когда сроки горят?','До сдачи два дня. Коллега пишет: «Не успеваю. Давай завтра обсудим?» Что вы ответите сейчас?')+
+        '<p>Выберите, что вам ближе, в 12 парах ответов. Затем разберите шесть рабочих ситуаций. В двух из них понадобится коротко написать, как вы поняли поступок коллеги.</p>'+
+        '<label class="field" for="user-name">Имя в отчёте <span>· по желанию</span></label><input id="user-name" maxlength="40" type="text" placeholder="Имя" value="'+safe(state.name)+'">'+
+        '<div class="actions">'+resume+btn('start',draft?'Начать заново':'Начать тест',!draft)+alt('demo','Пример отчёта')+'</div>'+
+        '<p class="fine under">Результат считается в браузере. Ответы и две личные заметки хранятся в этой вкладке. Коллеге можно отправить отдельное приглашение с итогами.</p></div>'+
+        '<aside class="sample"><p class="eyebrow">Если пройти вдвоём</p><h2>Что означает «посмотрю»?</h2><p class="bubble">Успеем к пятнице?</p><p class="bubble reply">Посмотрю.</p><p>Один уже поставил пятницу в план. Второй собирается только проверить, сколько осталось работы.</p><p class="last-line">Что поможет обоим? <strong>«Когда сможешь подтвердить срок?»</strong></p></aside></div>'+codeForm()+'</section>';
+    }
+    function option(attr,value,content,selected) {
+      return '<button type="button" '+attr+'="'+value+'" aria-pressed="'+selected+'" class="choice-option '+(selected?'is-selected':'')+'"><span class="radio-ring" aria-hidden="true"></span><span>'+content+'</span></button>';
+    }
+    function context() {
+      if(state.stage==='role')return '<section class="narrow glass-strong pane">'+header('Ваша работа','За что вы чаще всего отвечаете?','Если подходят две роли, выберите ту, в которой чаще приходится договариваться о сроках.')+'<div class="choices">'+
+        ROLES.map(r=>option('data-role',r.id,'<strong>'+r.title+'</strong><span class="option-desc">'+r.desc+'</span>',state.role===r.id)).join('')+'</div><div class="actions apart">'+alt('home','Назад')+btn('role-next','Дальше',true,!state.role)+'</div></section>';
+      const a=ANCHORS[state.anchorIdx],val=state.anchors[a.id];
+      return '<section class="narrow glass-strong pane">'+header('Как у вас принято',a.prompt)+
+        '<div class="choices">'+a.choices.map((t,i)=>option('data-anchor',i+1,t,val===i+1)).join('')+'</div><div class="actions apart">'+btn('anchor-prev','Назад')+btn('anchor-next',state.anchorIdx===2?'Перейти к парам':'Дальше',true,!val)+'</div></section>';
+    }
+    function pairs() {
+      const p=PAIRS[state.pairIdx],v=state.answers[p.id];
+      return '<section class="narrow">'+header('Что вам ближе',p.prompt,'Вспомните, как было в последний раз. Если подходят оба ответа, можно выбрать «Поровну».')+
+        '<div class="two options">'+[['А',p.a,1],['Б',p.b,5]].map(([label,txt,num])=>'<button type="button" data-pair-card="'+num+'" aria-pressed="'+(num===1?v<3:v>3)+'" class="glass pair-card '+((num===1?v<3:v>3)?'is-lean':'')+'"><span class="pair-badge">'+label+'</span><span>'+txt+'</span></button>').join('')+'</div>'+
+        '<div class="glass-strong pane"><div class="pair-pills-grid">'+SCALE.map((l,i)=>'<button type="button" class="pair-pill-btn '+(i+1===v?'is-active':'')+'" aria-pressed="'+(i+1===v)+'" data-pair="'+(i+1)+'">'+l+'</button>').join('')+
+        '</div><div class="actions apart">'+btn('pair-prev','Назад')+btn('pair-next',state.pairIdx===11?'Перейти к ситуациям':'Дальше',true,!v)+'</div></div></section>';
+    }
+    function scenes() {
+      const sc=SCENES[state.sceneIdx],v=state.choices[sc.id]||{},first=state.phase==='act2',chosen=sc.act2[v.first];
+      const options=first?sc.act2:sc.act3;
+      return '<section class="narrow">'+header('Ситуация '+(state.sceneIdx+1)+' из 6',sc.title)+
+        (first?'<div class="glass-strong pane"><p>'+sc.intro[state.role]+'</p></div>':
+        '<details class="glass pane recap"><summary>Напомнить, с чего началось</summary><p>'+sc.intro[state.role]+'</p></details><div class="glass pane"><p class="eyebrow">Ваш первый шаг</p><p>'+chosen.text+'</p><div class="no-print">'+alt('scene-prev','Изменить первый шаг')+'</div><p class="eyebrow under">После вашего решения</p><p>'+chosen.bridge+'</p></div><div class="glass-strike pane"><p class="eyebrow">Что произошло дальше</p><p>'+sc.strike[state.role]+'</p></div>')+
+        '<h2 class="question">'+(first?'Что вы сделаете сначала?':'Что вы сделаете теперь?')+'</h2><div class="choices">'+options.map((o,i)=>option('data-move',i,o.text,(first?v.first:v.last)===i)).join('')+'</div>'+
+        '<div class="actions apart">'+btn('scene-prev','Назад')+(first?'<span class="fine">Выберите действие, чтобы узнать продолжение.</span>':btn('scene-next',state.sceneIdx===5?'Открыть результат':'Дальше',true,!integer(v.last,0,4)))+'</div></section>';
+    }
+    function note() {
+      const id=noteId(state.sceneIdx),q=NOTES[id],v=state.notes[id];
+      return '<section class="narrow glass-strong pane">'+header('Личная заметка · '+(id==='D1'?'1':'2')+' из 2',q.question,q.title+'.')+
+        '<label class="field" for="note">Запишите свою версию</label><textarea id="note" rows="3" placeholder="'+q.placeholder+'">'+safe(v)+'</textarea><p class="fine">Достаточно нескольких слов. Если причина вам неизвестна, так и напишите. Заметка появится в личном отчёте и не влияет на расчёт.</p>'+
+        '<div class="actions apart">'+btn('note-prev','Назад')+'<button type="button" id="note-next" class="btn-primary" data-action="note-next"'+(v.trim()?'':' disabled')+'>Дальше</button></div></section>';
+    }
+    function evidence(x) {
+      return '<article class="example-episode"><h3>'+x.sc.title+'</h3><p><b>Сначала.</b> '+x.first.text+'</p><p><b>После осложнения.</b> '+x.last.text+'</p></article>';
+    }
+    function countChart(p) {
+      const both=state.mapState==='both';
+      return '<div class="glass pane"><h2>Ваши действия в шести ситуациях</h2><p class="fine">Числа показывают, сколько раз вы выбрали каждый способ.</p><div class="view-options no-print">'+
+        '<button type="button" data-view="both" aria-pressed="'+both+'">Оба шага</button><button type="button" data-view="late" aria-pressed="'+!both+'">После осложнения</button></div>'+
+        '<div class="chart"><div class="chart-head"><span>Действие</span>'+(both?'<span>Сначала</span>':'')+'<span>Потом</span></div>'+
+        MODE_ORDER.map((m,i)=>'<div class="chart-row"><span>'+MODES[m].label+'</span>'+(both?'<span class="bar" style="--pct:'+100*p.before[i]/6+'%">'+p.before[i]+'</span>':'')+'<span class="bar late" style="--pct:'+100*p.counts[i]/6+'%">'+p.counts[i]+'</span></div>').join('')+'</div></div>';
+    }
+    function noteHtml(s) {
+      return '<article class="glass pane"><h2>Ваши заметки</h2>'+Object.entries(NOTES).map(([id,q])=>'<div class="inset"><h3>'+q.title+'</h3><p class="verbatim">'+safe(s.notes[id])+'</p></div>').join('')+'</article>';
+    }
+    function selfReport(s) {
+      return '<details class="glass pane"><summary>Все 12 пар и ваши ответы</summary>'+PAIRS.map((_,i)=>{const a=declared(s,i);return '<div class="inset"><h3>'+a.prompt+'</h3><p>'+(a.value===3?safe(a.answer):safe(a.strength)+'. '+safe(a.answer))+'</p></div>'}).join('')+'</details>';
+    }
+    function contextReport(s) {
+      return '<details class="glass pane"><summary>Как вы описали свою команду</summary><p class="fine">Эти три ответа пригодятся для обсуждения с коллегой.</p>'+ANCHORS.map(a=>'<div class="inset"><h3>'+a.short+'</h3><p>'+a.choices[s.anchors[a.id]-1]+'</p></div>').join('')+'</details>';
+    }
+    function memo(s,p) {
+      const val=s.answers.B10,b12=s.answers.B12;
+      return [['Что помогает мне принять решение',val<3?'Скажите, кто уже проверил расчёт и был ли похожий случай.':val>3?'Покажите исходные данные и то, от чего сильнее всего зависит вывод.':'Покажите основные данные и скажите, кто их уже проверил.'],
+      ['Как я могу прочитать короткое «Ок»',b12<3?'Я могу подумать, что вас что-то смутило. Пара слов о том, с чем вы согласны, помогла бы.':b12>3?'Я обычно думаю, что вы заняты. Если у вас есть возражение, скажите прямо.':'Я могу прочитать его по-разному. Лучше добавить, вы подтверждаете предложение или пока только увидели сообщение.'],
+      ['Как предупредить меня о риске',MODES[p.mode].memo]];
+    }
+    function breakdown(s,p) {
+      const x=p.example, declaredAnswer=declared(s,x.sc.pair);
+      return '<div class="report-grid"><div class="glass-strong pane"><p class="eyebrow">Два ответа на одну ситуацию</p><h2>Где ваш главный сдвиг</h2><p class="insight">'+p.headline+'</p><p>'+p.detail+'</p>'+
+        '<h3>Что вы говорили о себе в парах</h3><p>'+declaredAnswer.prompt+'</p><blockquote>'+safe(declaredAnswer.answer)+'</blockquote>'+
+        '<h3>А вот что выбрали в ситуации</h3>'+evidence(x)+'</div>'+countChart(p)+'</div>'+
+        '<div class="stack"><details class="glass pane"><summary>Посмотреть остальные пять ситуаций</summary>'+p.scenes.filter(y=>y!==x).map(evidence).join('')+'</details>'+noteHtml(s)+selfReport(s)+contextReport(s)+'</div>';
+    }
+    function memoPanel(s,p) {
+      const exampleButtons=EXAMPLES.map((e,i)=>'<button type="button" class="person" data-example="'+i+'"><b>'+e.name+'</b> · '+e.role+'</button>').join('');
+      return '<div class="report-grid"><article class="glass-strong pane"><p class="eyebrow">Памятка от первого лица</p><h2>Как со мной работать, когда сроки поджимают</h2>'+memo(s,p).map(([t,v])=>'<div class="inset"><h3>'+t+'</h3><p>'+v+'</p></div>').join('')+
+        '<div class="actions no-print">'+btn('memo','Скопировать памятку')+'</div></article><article class="glass pane no-print"><h2>С кем хотите свериться?</h2><p>Вспомните коллегу, с которым недавно обсуждали срок. Когда он пройдёт тест, вы увидите пример разговора для вашей пары и три предложения, о чём договориться.</p>'+
+        (s.isDemo?btn('start','Пройти свой тест',true):s.invite?btn('open-invite','Открыть наш общий разбор',true):btn('invite','Пригласить коллегу',true))+
+        (s.isDemo?'':codeForm())+'<details class="entry"'+(s.isDemo?' open':'')+'><summary>Посмотреть на вымышленном примере</summary>'+exampleButtons+'</details>'+alt('test-share','Отправить только тест')+'</article></div>';
+    }
+    function report() {
+      const p=profile(state);if(!p) return '';
+      const main=MODES[p.mode];
+      return '<section>'+(state.isDemo?'<p class="notice"><b>Пример отчёта.</b> И участник, и ответы здесь вымышленные.</p>':'')+
+        '<div class="glass-strong pane report-hero"><p class="eyebrow">'+(state.name.trim()?safe(state.name.trim())+' · ':'')+'Личный результат</p><h1>'+(p.mode==='MIX'?'Несколько способов действия встречались одинаково часто':'После осложнения вы чаще '+main.past)+'</h1>'+
+        '<p>'+(p.mode==='MIX'?'Несколько способов разделили первое место. Ниже видно, в каких ситуациях вы выбирали каждый.':'Вы так ответили '+inScenes(Math.max(...p.counts))+'. Узнаёте себя в рабочих разговорах?')+'</p>'+
+        '<blockquote>'+main.question+'</blockquote><div class="actions no-print">'+(state.isDemo?btn('start','Пройти свой тест',true):state.invite?btn('open-invite','Открыть наш общий разбор',true):btn('invite','Пригласить коллегу',true))+btn('print','Сохранить в PDF')+'</div></div>'+
+        '<div class="tabs no-print">'+[['profile','Мой результат'],['pair','Сверка и памятка']].map(([id,t])=>'<button type="button" data-tab="'+id+'" aria-pressed="'+(state.tab===id)+'">'+t+'</button>').join('')+'</div>'+
+        (state.tab==='profile'?breakdown(state,p):memoPanel(state,p))+'</section>';
+    }
+    function memberLine(x) {
+      if(!x.c) return 'Итог из предыдущей версии: '+MODES[x.m].first.toLowerCase()+'.';
+      if(x.m==='MIX')return 'Несколько способов получили по '+Math.max(...x.c)+' выбора из 6.';
+      return 'В '+Math.max(...x.c)+' из 6 ситуаций — '+MODES[x.m].inf+'.';
+    }
+    function dialogue(s,improved) {
+      const lines=improved?s.story.clar:s.story.usual;
+      return '<div class="messages"><p class="speaker">'+safe(s.a.n)+'</p><p class="bubble">'+safe(lines[0])+'</p><p class="speaker right">'+safe(s.b.n)+'</p><p class="bubble reply">'+safe(lines[1])+'</p></div>';
+    }
+    function dyadic() {
+      const raw=pairView();if(!raw)return '';
+      const s=pairStory(raw),fake=!shared&&(state.isDemo||state.examplePair),improved=state.mapState==='clear';
+      return '<section><div class="actions no-print back">'+alt('leave-pair',shared?(returnState?'← Вернуться к своему тесту':'← К началу теста'):'← К личному результату')+'</div>'+
+        '<div class="glass-strong pane report-hero"><p class="eyebrow">'+(fake?'Вымышленный пример · ':'')+'Разбор для двоих</p><p class="names">'+safe(s.a.n)+' и '+safe(s.b.n)+'</p><h1>'+s.story.title+'</h1><p>'+s.story.summary+'</p>'+
+        '<div class="actions no-print">'+(fake?btn('test-share','Отправить тест',true):btn('return-share','Отправить общий разбор',true))+btn('print','Сохранить в PDF')+'</div></div>'+
+        '<div class="report-grid"><article class="glass pane"><h2>Похоже на вашу переписку?</h2><p class="fine">Пример разговора для обсуждения.</p><div class="view-options no-print">'+[['usual','В аврале'],['clear','Если уточнить']].map(([k,t])=>'<button type="button" data-view="'+k+'" aria-pressed="'+((k==='clear')===improved)+'">'+t+'</button>').join('')+'</div>'+dialogue(s,improved)+'</article>'+
+        '<article class="glass-strong pane"><h2>О чём можно договориться</h2><p>Что пригодилось бы вам в последний раз, когда сроки горели?</p><ol>'+s.story.rules.map(t=>'<li>'+t+'</li>').join('')+'</ol><div class="actions no-print">'+btn('rules','Скопировать договорённости')+'</div></article></div>'+
+        '<details class="glass pane gap"><summary>Почему у нас такой пример?</summary>'+[s.a,s.b].map(x=>'<div class="inset"><h3>'+safe(x.n)+'</h3><p>'+memberLine(x)+'</p></div>').join('')+'</details></section>';
+    }
+    function render(scroll=false) {
+      nav();document.body.classList.toggle('is-pressure',state.screen==='dyadic'||(state.screen==='scenes'&&state.phase==='act3'));
+      const screens={welcome,context,pairs,scenes,open:note,report,dyadic};
+      document.getElementById('app').innerHTML=screens[state.screen]();
+      save();if(scroll) window.scrollTo(0,0);
+    }
+
+    function toast(txt) {
+      const t=document.getElementById('toast');t.textContent=txt;t.classList.add('is-show');clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>t.classList.remove('is-show'),2800);
+    }
+    function closeDialog() {
+      const d=document.getElementById('message-dialog');
+      if(d.open && typeof d.close==='function')d.close();else d.removeAttribute('open');
+      shownShare=null;
+      if(lastFocus && lastFocus.isConnected)lastFocus.focus();
+    }
+    function dialog(item) {
+      const d=document.getElementById('message-dialog');
+      if(!d.open)lastFocus=document.activeElement;
+      shownShare=item;document.getElementById('message-title').textContent=item.title;
+      document.getElementById('message-note').textContent=item.note;
+      document.getElementById('message-value').value=item.text;
+      const link=document.getElementById('copy-address');link.hidden=!item.address;link.textContent=publicBase()?'Только ссылка':'Только код';
+      document.getElementById('copy-status').textContent='';
+      if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+    }
+    async function copy(value,success) {
+      let ok=false;
+      try {if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);ok=true;}}catch(_){}
+      if(!ok){
+        const ta=document.createElement('textarea');ta.value=value;ta.style.cssText='position:fixed;left:-9999px;top:0;';
+        const d=document.getElementById('message-dialog');(d.open?d:document.body).appendChild(ta);ta.select();
+        try {ok=document.execCommand('copy');}catch(_){}ta.remove();
+      }
+      if(ok){if(shownShare)closeDialog();toast(success);return;}
+      if(!shownShare)dialog({title:'Скопировать текст',note:'Текст можно выделить и скопировать вручную.',text:value,address:''});
+      const ta=document.getElementById('message-value');ta.value=value;ta.focus();ta.select();
+      document.getElementById('copy-status').textContent='Текст выделен. Скопируйте его с клавиатуры или через меню.';
+    }
+    function printReport() {
+      const sheet=document.getElementById('print-report');
+      if(state.screen==='dyadic') {
+        const s=pairStory(pairView());sheet.innerHTML='<p>Стресс-переключатель · '+(!shared && (state.isDemo||state.examplePair)?'Вымышленный пример':'Разбор для двоих')+'</p>'+
+          '<h1>'+s.story.title+'</h1><p>'+safe(s.a.n)+' и '+safe(s.b.n)+'</p><p>'+s.story.summary+'</p>'+
+          '<h2>Как может звучать разговор</h2>'+dialogue(s,false)+'<h2>Что можно уточнить</h2>'+dialogue(s,true)+
+          '<h2>О чём договориться</h2><ol>'+s.story.rules.map(t=>'<li>'+t+'</li>').join('')+'</ol>';
+      } else if(state.screen==='report'){
+        const p=profile(state);sheet.innerHTML='<p>Стресс-переключатель · '+(state.isDemo?'Вымышленный пример':'Личный отчёт')+'</p><h1>Где ваш главный сдвиг</h1><p>'+safe(p.name)+'</p><h2>'+p.headline+'</h2><p>'+p.detail+'</p>'+
+          evidence(p.example)+'<h2>Какие действия вы выбирали</h2><ul>'+MODE_ORDER.map((m,i)=>'<li>'+MODES[m].label+'. Сначала: '+p.before[i]+'. После осложнения: '+p.counts[i]+'.</li>').join('')+
+          '</ul>'+noteHtml(state)+'<h2>Как со мной работать</h2>'+memo(state,p).map(([t,v])=>'<h3>'+t+'</h3><p>'+v+'</p>').join('');
+      } else sheet.innerHTML='';
+    }
+    function stripHash() {try {history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}}
+    function acceptIncoming(incoming,canCompare=false) {
+      if(incoming.both) {
+        returnState=state.started&&!state.isDemo?clone(state):readSession();shared=incoming.both;
+        state=fresh();state.screen='dyadic';state.mapState='usual';
+        trackGoal('dyadic_opened', { source: 'together_link' });
+        return;
+      }
+      const person=incoming.person;
+      shared=null;returnState=null;decodedError=false;
+      if(canCompare && complete(state) && !state.isDemo) {
+        state.invite=person;state.partner=person;state.examplePair=false;state.mapState='usual';state.screen='dyadic';
+        trackGoal('dyadic_opened', { source: 'compare_in_report' });
+        return;
+      }
+      const saved=readSession();
+      if(saved && JSON.stringify(saved.invite)===JSON.stringify(person)){state=saved;return;}
+      state=fresh();state.invite=person;
+    }
+    function choosePartner(p,example=false) {
+      state.partner=p;state.examplePair=example;state.screen='dyadic';state.mapState='usual';
+      trackGoal('dyadic_opened', { example: example });
+    }
+    function start() {
+      const name=state.isDemo?'':state.name,invite=state.invite;
+      state=fresh();state.name=name;state.invite=invite;state.started=true;state.screen='context';
+      trackGoal('start_test');
+    }
+    function act(key) {
+      switch(key){
+        case 'home': {
+          const invite=!shared?state.invite:null;
+          if(shared)stripHash();
+          shared=null;returnState=null;state=fresh();state.invite=invite;decodedError=false;break;
+        }
+        case 'start':
+          if(state.isDemo && readSession()){const inv=state.invite;state=fresh();state.invite=inv;}else start();
+          break;
+        case 'resume': {
+          const d=readSession();if(!d)return;const inv=state.invite;state=d;
+          if(inv){state.invite=inv;if(complete(state))choosePartner(inv);}
+          break;
+        }
+        case 'demo': {const inv=state.invite;state=demoState();state.invite=inv;trackGoal('demo_opened');break;}
+        case 'role-next':if(!ROLES.some(r=>r.id===state.role))return;state.stage='anchors';state.anchorIdx=0;trackGoal('role_selected',{role:state.role});break;
+        case 'anchor-prev':if(state.anchorIdx)state.anchorIdx--;else state.stage='role';break;
+        case 'anchor-next':if(!state.anchors[ANCHORS[state.anchorIdx].id])return;if(state.anchorIdx<2)state.anchorIdx++;else{trackGoal('anchors_completed');state.screen='pairs';state.pairIdx=0;}break;
+        case 'pair-prev':if(state.pairIdx)state.pairIdx--;else{state.screen='context';state.stage='anchors';state.anchorIdx=2;}break;
+        case 'pair-next':if(!state.answers[PAIRS[state.pairIdx].id])return;if(state.pairIdx<11)state.pairIdx++;else{trackGoal('pairs_completed');state.screen='scenes';state.sceneIdx=0;state.phase='act2';}break;
+        case 'scene-prev':
+          if(state.phase==='act3')state.phase='act2';
+          else if(state.sceneIdx){state.sceneIdx--;if(noteId(state.sceneIdx))state.screen='open';else state.phase='act3';}
+          else{state.screen='pairs';state.pairIdx=11;}break;
+        case 'scene-next':{
+          const sc=SCENES[state.sceneIdx],v=state.choices[sc.id];if(!v)return;
+          if(state.phase==='act2'){if(!integer(v.first,0,4))return;state.phase='act3';}
+          else if(!integer(v.last,0,4))return;
+          else if(noteId(state.sceneIdx)){trackGoal('scene_completed',{scene:sc.id});state.screen='open';}
+          else if(state.sceneIdx<5){trackGoal('scene_completed',{scene:sc.id});state.sceneIdx++;state.phase='act2';}
+          else{
+            if(!complete(state))return;
+            trackGoal('scene_completed',{scene:sc.id});
+            const p=profile(state);
+            trackGoal('report_opened',{mode:p?p.mode:'MIX'});
+            state.screen='report';state.tab='profile';state.mapState='both';
+            if(state.invite)choosePartner(state.invite);
+          }
+          break;
+        }
+        case 'note-prev':state.screen='scenes';state.phase='act3';break;
+        case 'note-next':if(!state.notes[noteId(state.sceneIdx)].trim())return;trackGoal('note_completed',{note:noteId(state.sceneIdx)});state.sceneIdx++;state.screen='scenes';state.phase='act2';break;
+        case 'open-invite':if(state.isDemo||!state.invite||!complete(state))return;choosePartner(state.invite);break;
+        case 'read-code':{
+          const input=document.getElementById('share-input'),data=readShare(input.value);
+          if(!data){document.getElementById('entry-error').textContent='Приглашение не прочиталось. Скопируйте ссылку или сообщение целиком.';return;}
+          acceptIncoming(data,state.screen==='report');break;
+        }
+        case 'leave-pair':
+          if(shared){shared=null;stripHash();state=returnState||fresh();returnState=null;}
+          else{state.screen='report';state.mapState='both';}break;
+        case 'invite':if(!state.isDemo && complete(state)){trackGoal('invite_opened');dialog(shareText('invite'));}return;
+        case 'test-share':trackGoal('test_share_opened');dialog(shareText('test'));return;
+        case 'return-share':if(shared || (!state.isDemo && !state.examplePair && pairView())){trackGoal('together_share_opened');dialog(shareText('together'));}return;
+        case 'close-message':closeDialog();return;
+        case 'copy-message':if(shownShare){trackGoal('invite_copied',{kind:shownShare.kind});copy(document.getElementById('message-value').value,'Сообщение скопировано');}return;
+        case 'copy-address':if(shownShare && shownShare.address){trackGoal('invite_copied',{kind:shownShare.kind+'_link'});copy(shownShare.address,publicBase()?'Ссылка скопирована':'Код скопирован');}return;
+        case 'memo':trackGoal('memo_copied');copy(['Как со мной работать, когда сроки поджимают',...memo(state,profile(state)).map(([t,v])=>t+'\n'+v)].join('\n\n'),'Памятка скопирована');return;
+        case 'rules':{const s=pairStory(pairView());trackGoal('rules_copied');copy([s.a.n+' и '+s.b.n,...s.story.rules.map((t,i)=>(i+1)+'. '+t)].join('\n'),'Договорённости скопированы');return;}
+        case 'print':trackGoal('pdf_downloaded');printReport();window.print();return;
+        default:return;
+      }
+      render(true);
+    }
+    document.addEventListener('click',e=>{
+      const el=e.target.closest('button');if(!el||el.disabled)return;
+      const d=el.dataset;
+      if(d.action){act(d.action);return;}
+      if(d.role && state.screen==='context')state.role=d.role;
+      else if(d.anchor && state.screen==='context')state.anchors[ANCHORS[state.anchorIdx].id]=Number(d.anchor);
+      else if((d.pair||d.pairCard) && state.screen==='pairs'){
+        const id=PAIRS[state.pairIdx].id;
+        if(d.pair)state.answers[id]=Number(d.pair);
+        else {const a=d.pairCard==='1',v=state.answers[id];state.answers[id]=a?(v===2?1:2):(v===4?5:4);}
+      }
+      else if(d.move!==undefined && state.screen==='scenes'){
+        const sc=SCENES[state.sceneIdx],v=state.choices[sc.id]||(state.choices[sc.id]={});const n=Number(d.move);
+        if(!integer(n,0,4))return;
+        if(state.phase==='act2'){if(v.first!==n)delete v.last;v.first=n;state.phase='act3';render(true);return;}else v.last=n;
+      }
+      else if(d.tab && state.screen==='report')state.tab=d.tab;
+      else if(d.example!==undefined && state.screen==='report'){
+        const example=EXAMPLES[Number(d.example)];if(!example)return;choosePartner(participant(example),true);render(true);return;
+      } else if(d.view)state.mapState=d.view;
+      else return;
+      render();
+      const prop=Object.keys(d)[0],selector='[data-'+prop.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+'="'+d[prop]+'"]';
+      const next=document.querySelector(selector);if(next)next.focus({preventScroll:true});
+    });
+    document.addEventListener('input',e=>{
+      if(e.target.id==='user-name')state.name=e.target.value.slice(0,40);
+      if(e.target.id==='note'){state.notes[noteId(state.sceneIdx)]=e.target.value;document.getElementById('note-next').disabled=!e.target.value.trim();save();}
+    });
+    window.addEventListener('beforeprint',printReport);
+    const msgDialog = document.getElementById('message-dialog');
+    msgDialog.addEventListener('close',()=>{shownShare=null;});
+    msgDialog.addEventListener('click',e=>{if(e.target===msgDialog)closeDialog();});
+    window.addEventListener('hashchange',()=>{
+      if(shownShare)closeDialog();
+      if(!location.hash){shared=null;returnState=null;decodedError=false;state=readSession()||fresh();render(true);return;}
+      const data=readShare(location.hash);
+      if(data)acceptIncoming(data,state.screen==='report');
+      else{shared=null;returnState=null;state=fresh();decodedError=true;}
+      render(true);
+    });
+    function boot() {
+      const raw=location.hash||location.search, data=raw && readShare(raw);
+      if(data)acceptIncoming(data);
+      else if(/^[#?](partner|pair|together)=/.test(raw)){decodedError=true;}
+      else state=readSession()||fresh();
+      render();
+    }
+    boot();
+  })();
+  </script>
+</body>
+</html>
